@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth" style="font-size: 17.5px;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KOE-LiNK｜「こうなったら」を カタチに。</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --koe-turquoise: #00A5B5;
+      --koe-blue: #0D74D6;
+      --koe-green: #54B948;
+      --koe-yellow: #FDB813;
+      --koe-gradient: linear-gradient(135deg, #00A5B5 0%, #0D74D6 52%, #54B948 100%);
+      --koe-btn-grad: linear-gradient(135deg, #00A5B5 0%, #1580D8 48%, #48B452 100%);
+      --bg-canvas: #F4F9FB;
+      --ink-main: #1E293B;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(0, 165, 181, 0.07) 0px, transparent 50%),
+        radial-gradient(at 100% 20%, rgba(84, 185, 72, 0.07) 0px, transparent 50%);
+      color: var(--ink-main);
+      letter-spacing: 0.015em;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+    }
+
+    /* STYLE 02：丸ゴシック（Zen Maru Gothic）× 85%ダークグレー × ゆったり文字間 */
+    .catch-typography {
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      color: rgba(26, 26, 26, 0.85);
+      letter-spacing: 0.11em;
+    }
+    .kern-bracket-open {
+      display: inline-block;
+      margin-left: -0.35em;
+      margin-right: 0.02em;
+    }
+    .kern-bracket-close {
+      display: inline-block;
+      margin-left: 0.02em;
+      margin-right: 0.12em;
+    }
+    .kern-period {
+      display: inline-block;
+      margin-left: 0.02em;
+      margin-right: -0.35em;
+    }
+
+    .koe-surface {
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 165, 181, 0.16);
+      box-shadow:
+        0 10px 28px -8px rgba(13, 116, 214, 0.06),
+        0 2px 6px -1px rgba(0, 165, 181, 0.03);
+    }
+
+    .koe-submit-btn {
+      background: var(--koe-btn-grad);
+      box-shadow: 0 10px 24px -6px rgba(0, 165, 181, 0.42);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .koe-submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* 新ロゴ「KOE-LiNK」ユニークな対話・キャッチボール登場アニメーション */
+    @keyframes logoVoiceWave {
+      0% {
+        opacity: 0;
+        transform: translateX(-18px) scale(0.78) rotate(-6deg);
+      }
+      65% {
+        opacity: 1;
+        transform: translateX(3px) scale(1.06) rotate(1.5deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1) rotate(0deg);
+      }
+    }
+    @keyframes logoBridgeShoot {
+      0% {
+        opacity: 0;
+        transform: translateX(-28px) scaleX(0.25);
+      }
+      55% {
+        opacity: 1;
+        transform: translateX(5px) scaleX(1.25);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scaleX(1);
+      }
+    }
+    @keyframes logoLinkReceive {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.84);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-3px) scale(1.05);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    @keyframes logoDotCatch {
+      0% {
+        opacity: 0;
+        transform: translate(-52px, -22px) scale(0.35);
+      }
+      45% {
+        opacity: 1;
+        transform: translate(-18px, -28px) scale(1.18);
+      }
+      78% {
+        opacity: 1;
+        transform: translate(0, 2px) scale(1.25);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+    }
+    @keyframes logoDotRipple {
+      0% {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      25% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: scale(3.4);
+      }
+    }
+    @keyframes logoTaglineFade {
+      0% {
+        opacity: 0;
+        transform: translateY(8px);
+        letter-spacing: 0.2em;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 0.11em;
+      }
+    }
+
+    .logo-glyph {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .logo-glyph-k1 { animation: logoVoiceWave 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s forwards; }
+    .logo-glyph-o  { animation: logoVoiceWave 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) 0.13s forwards; }
+    .logo-glyph-e  { animation: logoVoiceWave 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) 0.21s forwards; }
+    .logo-bridge   {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: logoBridgeShoot 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.34s forwards;
+    }
+    .logo-glyph-l  { animation: logoLinkReceive 0.54s cubic-bezier(0.34, 1.56, 0.64, 1) 0.44s forwards; }
+    .logo-glyph-i  { animation: logoLinkReceive 0.54s cubic-bezier(0.34, 1.56, 0.64, 1) 0.51s forwards; }
+    .logo-glyph-n  { animation: logoLinkReceive 0.54s cubic-bezier(0.34, 1.56, 0.64, 1) 0.58s forwards; }
+    .logo-glyph-k2 { animation: logoLinkReceive 0.54s cubic-bezier(0.34, 1.56, 0.64, 1) 0.65s forwards; }
+    .logo-dot-pop  {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: logoDotCatch 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+    }
+    .logo-dot-ring {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: logoDotRipple 0.75s ease-out 1.02s forwards;
+    }
+    .logo-tagline-anim {
+      opacity: 0;
+      animation: logoTaglineFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .logo-glyph, .logo-bridge, .logo-dot-pop, .logo-dot-ring, .logo-tagline-anim {
+        opacity: 1;
+        animation: none;
+      }
+      .logo-dot-ring {
+        display: none;
+      }
+    }
+
+    /* iOS Safariでの入力時自動ズームを防止しつつ、文字サイズ「大」時は連動して拡大 */
+    input[type="text"], textarea {
+      font-size: max(16px, 1rem) !important;
+    }
+
+    /* オープニング・スプラッシュ画面のフェードアウト演出 */
+    #splash-overlay {
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
+    }
+    #splash-overlay.splash-hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- ===================================================================== -->
+  <!-- 0. オープニング・スプラッシュ演出（画面中央でロゴを大きくモーション表示） -->
+  <!-- ===================================================================== -->
+  <div id="splash-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#F4F9FB] px-6" aria-hidden="true" style="background-image: radial-gradient(at 15% 15%, rgba(0, 165, 181, 0.14) 0px, transparent 55%), radial-gradient(at 85% 85%, rgba(84, 185, 72, 0.14) 0px, transparent 55%);">
+    <div class="flex flex-col items-center justify-center space-y-3 max-w-full">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 54" class="w-[78vw] max-w-[310px] h-auto select-none overflow-visible" role="img" aria-label="KOE-LiNK">
+        <!-- K (Turquoise #00A5B5) -->
+        <g class="logo-glyph logo-glyph-k1">
+          <rect x="10.3" y="5.3" width="7.4" height="43.4" rx="3.7" fill="#00A5B5"/>
+          <polyline points="42,9 17,27 43,45" fill="none" stroke="#00A5B5" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- O (Turquoise #00A5B5) -->
+        <g class="logo-glyph logo-glyph-o">
+          <circle cx="75" cy="27" r="18" fill="none" stroke="#00A5B5" stroke-width="7.4"/>
+        </g>
+
+        <!-- E (Turquoise #00A5B5) -->
+        <g class="logo-glyph logo-glyph-e">
+          <path d="M136,9 L111,9 L111,45 L136,45" fill="none" stroke="#00A5B5" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="108" y="23.5" width="27" height="7" rx="3.5" fill="#00A5B5"/>
+        </g>
+
+        <!-- Hyphen - (Cobalt Blue #0D74D6) -->
+        <rect class="logo-bridge" x="148.5" y="24" width="23" height="7" rx="3.5" fill="#0D74D6"/>
+
+        <!-- L (Cobalt Blue #0D74D6) -->
+        <g class="logo-glyph logo-glyph-l">
+          <path d="M187,9 L187,45 L211,45" fill="none" stroke="#0D74D6" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- i stem (Cobalt Blue #0D74D6) + dot (Warm Yellow #FDB813) + 着地波紋 -->
+        <g class="logo-glyph logo-glyph-i">
+          <rect x="223.3" y="17.5" width="7.4" height="31.2" rx="3.7" fill="#0D74D6"/>
+        </g>
+        <circle class="logo-dot-ring" cx="227" cy="9.5" r="5" fill="none" stroke="#FDB813" stroke-width="2.2"/>
+        <circle class="logo-dot-pop" cx="227" cy="9.5" r="4.6" fill="#FDB813"/>
+
+        <!-- N (Cobalt Blue #0D74D6) -->
+        <g class="logo-glyph logo-glyph-n">
+          <path d="M247,45 L247,9 L277,45 L277,9" fill="none" stroke="#0D74D6" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- K (Fresh Green #54B948) -->
+        <g class="logo-glyph logo-glyph-k2">
+          <rect x="293.3" y="5.3" width="7.4" height="43.4" rx="3.7" fill="#54B948"/>
+          <polyline points="325,9 300,27 326,45" fill="none" stroke="#54B948" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+
+      <p class="logo-tagline-anim catch-typography text-[15px] sm:text-[17px] leading-none whitespace-nowrap text-center">
+        <span class="kern-bracket-open">「</span><span>こうなったら</span><span class="kern-bracket-close">」</span><span>を&nbsp;カタチに</span><span class="kern-period">。</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. ヘッダー：左〜中央に「KOE-LiNK」ロゴ ＋ 右端に縦積み「文字 / 標準・大」 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-cyan-100/80 shadow-sm pt-[env(safe-area-inset-top)]">
+    <div class="max-w-md mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+
+      <!-- 左〜中央：ロゴユニット（空いた横幅を使ってバランスよく配置） -->
+      <div class="flex-1 flex items-center justify-center min-w-0">
+        <a href="#top" class="inline-flex flex-col items-center justify-center space-y-1.5 max-w-full group">
+          <!-- メインワードマーク：KOE-LiNK（常時表示のコンパクト版） -->
+          <div class="flex items-center justify-center transition-transform duration-300 group-active:scale-95">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 54" class="h-[34px] sm:h-[38px] w-auto max-w-full select-none overflow-visible" role="img" aria-label="KOE-LiNK">
+              <!-- K (Turquoise #00A5B5) -->
+              <g>
+                <rect x="10.3" y="5.3" width="7.4" height="43.4" rx="3.7" fill="#00A5B5"/>
+                <polyline points="42,9 17,27 43,45" fill="none" stroke="#00A5B5" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+
+              <!-- O (Turquoise #00A5B5) -->
+              <g>
+                <circle cx="75" cy="27" r="18" fill="none" stroke="#00A5B5" stroke-width="7.4"/>
+              </g>
+
+              <!-- E (Turquoise #00A5B5) -->
+              <g>
+                <path d="M136,9 L111,9 L111,45 L136,45" fill="none" stroke="#00A5B5" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="108" y="23.5" width="27" height="7" rx="3.5" fill="#00A5B5"/>
+              </g>
+
+              <!-- Hyphen - (Cobalt Blue #0D74D6) -->
+              <rect x="148.5" y="24" width="23" height="7" rx="3.5" fill="#0D74D6"/>
+
+              <!-- L (Cobalt Blue #0D74D6) -->
+              <g>
+                <path d="M187,9 L187,45 L211,45" fill="none" stroke="#0D74D6" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+
+              <!-- i stem (Cobalt Blue #0D74D6) + dot (Warm Yellow #FDB813) -->
+              <g>
+                <rect x="223.3" y="17.5" width="7.4" height="31.2" rx="3.7" fill="#0D74D6"/>
+              </g>
+              <circle cx="227" cy="9.5" r="4.6" fill="#FDB813"/>
+
+              <!-- N (Cobalt Blue #0D74D6) -->
+              <g>
+                <path d="M247,45 L247,9 L277,45 L277,9" fill="none" stroke="#0D74D6" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+
+              <!-- K (Fresh Green #54B948) -->
+              <g>
+                <rect x="293.3" y="5.3" width="7.4" height="43.4" rx="3.7" fill="#54B948"/>
+                <polyline points="325,9 300,27 326,45" fill="none" stroke="#54B948" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
+          </div>
+          <!-- サブコピー：「こうなったら」を カタチに。 -->
+          <p class="catch-typography text-[11px] sm:text-[12px] leading-none whitespace-nowrap text-center">
+            <span class="kern-bracket-open">「</span><span>こうなったら</span><span class="kern-bracket-close">」</span><span>を&nbsp;カタチに</span><span class="kern-period">。</span>
+          </p>
+        </a>
+      </div>
+
+      <!-- 右端：縦積み文字サイズ調整ユニット（「文字」を上段、「標準 | 大」を下段に配置） -->
+      <div class="shrink-0 flex flex-col items-center space-y-1" role="group" aria-label="文字の大きさ調整">
+        <span class="text-[11px] font-bold text-slate-600 leading-none select-none whitespace-nowrap">文字</span>
+        <div class="inline-flex items-center gap-0.5 bg-slate-100/95 border border-slate-200/80 rounded-full p-0.5">
+          <button
+            type="button"
+            id="font-btn-normal"
+            onclick="setFontSizeMode('normal')"
+            aria-pressed="true"
+            class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#00A5B5] text-white shadow-sm transition whitespace-nowrap"
+          >
+            標準
+          </button>
+          <button
+            type="button"
+            id="font-btn-large"
+            onclick="setFontSizeMode('large')"
+            aria-pressed="false"
+            class="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-slate-600 hover:text-slate-900 transition whitespace-nowrap"
+          >
+            大
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main id="top" class="max-w-md mx-auto px-3.5 sm:px-4 pt-4 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- 2. 冒頭セクション：こんな声が届いています（独立した横スワイプ領域）   -->
+    <!-- ===================================================================== -->
+    <section aria-labelledby="examples-heading" class="space-y-3">
+      <div class="flex items-center justify-between gap-2 px-1">
+        <h1 id="examples-heading" class="text-sm font-bold text-slate-700 flex items-center gap-1.5 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#00A5B5] shrink-0"></span>
+          <span>こんな声が届いています</span>
+        </h1>
+        <a href="#voice-form-section" class="text-xs font-bold text-[#0D74D6] hover:underline shrink-0">
+          ↓ すぐ相談を送る
+        </a>
+      </div>
+
+      <!-- 横スクロール可能なコンパクトカード（左右余白とカード内パディングを十分確保） -->
+      <div id="examples-carousel" onscroll="updateCarouselDots()" class="flex gap-3.5 overflow-x-auto no-scrollbar py-1 px-0.5 snap-x snap-mandatory">
+
+        <!-- 事例1 -->
+        <article class="koe-surface rounded-2xl p-4 sm:p-5 w-[87%] sm:w-[85%] shrink-0 snap-start space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="text-xs font-semibold text-[#00838F] bg-cyan-50 px-2.5 py-0.5 rounded-full border border-cyan-100 whitespace-nowrap">
+              西伊興・東伊興
+            </span>
+            <span class="text-xs font-bold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/80 whitespace-nowrap">
+              第3段階：区の担当課と協議中
+            </span>
+          </div>
+          <h2 class="text-base font-bold text-slate-800 leading-snug">
+            駅・病院へ向かうバス停のベンチ・屋根整備
+          </h2>
+          <!-- 5段階進捗メーター -->
+          <div class="space-y-1.5 pt-0.5">
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full rounded-full" style="width: 60%; background: var(--koe-gradient);"></div>
+            </div>
+            <div class="grid grid-cols-5 text-center text-[0.6875rem] text-slate-400 leading-tight">
+              <span>①受付</span>
+              <span>②調査</span>
+              <span class="font-bold text-[#0D74D6]">③協議</span>
+              <span>④要望</span>
+              <span>⑤実現</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            歩道幅を確保できるバス停の照合を交通対策課と進めています。
+          </p>
+        </article>
+
+        <!-- 事例2 -->
+        <article class="koe-surface rounded-2xl p-4 sm:p-5 w-[87%] sm:w-[85%] shrink-0 snap-start space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="text-xs font-semibold text-[#00838F] bg-cyan-50 px-2.5 py-0.5 rounded-full border border-cyan-100 whitespace-nowrap">
+              栗原3・4丁目
+            </span>
+            <span class="text-xs font-bold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/80 whitespace-nowrap">
+              第2段階：現地を調査しました
+            </span>
+          </div>
+          <h2 class="text-base font-bold text-slate-800 leading-snug">
+            通学路・生活道路の安全対策とLED街灯増設
+          </h2>
+          <!-- 5段階進捗メーター -->
+          <div class="space-y-1.5 pt-0.5">
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full rounded-full" style="width: 40%; background: var(--koe-gradient);"></div>
+            </div>
+            <div class="grid grid-cols-5 text-center text-[0.6875rem] text-slate-400 leading-tight">
+              <span>①受付</span>
+              <span class="font-bold text-[#0D74D6]">②調査</span>
+              <span>③協議</span>
+              <span>④要望</span>
+              <span>⑤実現</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            夕方に見通しが悪い箇所の立ち会い点検を行い、区へ要望中です。
+          </p>
+        </article>
+
+        <!-- 事例3 -->
+        <article class="koe-surface rounded-2xl p-4 sm:p-5 w-[87%] sm:w-[85%] shrink-0 snap-start space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="text-xs font-semibold text-[#00838F] bg-cyan-50 px-2.5 py-0.5 rounded-full border border-cyan-100 whitespace-nowrap">
+              足立区内全域
+            </span>
+            <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 whitespace-nowrap">
+              第5段階：実現しました！
+            </span>
+          </div>
+          <h2 class="text-base font-bold text-slate-800 leading-snug">
+            区立小・中学校の給食費「完全無償化」を実現
+          </h2>
+          <!-- 5段階進捗メーター -->
+          <div class="space-y-1.5 pt-0.5">
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full rounded-full" style="width: 100%; background: var(--koe-gradient);"></div>
+            </div>
+            <div class="grid grid-cols-5 text-center text-[0.6875rem] text-slate-400 leading-tight">
+              <span>①受付</span>
+              <span>②調査</span>
+              <span>③協議</span>
+              <span>④要望</span>
+              <span class="font-bold text-[#54B948]">⑤実現</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            子育て世帯の食費負担を軽減するため、給食費の完全無償化が実現しました。
+          </p>
+        </article>
+
+      </div>
+
+      <!-- カルーセル位置ドット -->
+      <div class="flex items-center justify-center gap-1.5 pt-1" aria-hidden="true">
+        <button type="button" onclick="scrollToSlide(0)" id="dot-0" class="w-4 h-1.5 rounded-full bg-[#00A5B5] transition-all"></button>
+        <button type="button" onclick="scrollToSlide(1)" id="dot-1" class="w-1.5 h-1.5 rounded-full bg-slate-300 transition-all"></button>
+        <button type="button" onclick="scrollToSlide(2)" id="dot-2" class="w-1.5 h-1.5 rounded-full bg-slate-300 transition-all"></button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. 主役セクション：あなたの困りごと・ご要望を送る（scroll-mt-24でヘッダー被り防止） -->
+    <!-- ===================================================================== -->
+    <section id="voice-form-section" class="scroll-mt-24 koe-surface rounded-3xl overflow-hidden border-t-4 border-[#00A5B5]">
+      
+      <!-- フォーム見出し -->
+      <div class="px-4 sm:px-5 pt-5 pb-3.5 border-b border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-block text-xs font-bold text-[#00A5B5] bg-cyan-50 px-2.5 py-0.5 rounded-full">
+            登録不要・スマホから1分で送信
+          </span>
+          <!-- 将来の盛り上げ用：総数カウント表示バッジ（SHOW_TOTAL_COUNT = true にすると自動表示） -->
+          <span id="live-total-badge" class="hidden items-center gap-1 text-xs font-bold text-[#0D74D6] bg-blue-50 border border-blue-200/80 px-2.5 py-0.5 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#54B948] animate-pulse"></span>
+            <span>届いた声 <strong id="live-total-num" class="text-sm">0</strong> 件</span>
+          </span>
+        </div>
+        <h2 class="text-lg font-bold text-slate-800 mt-1.5">
+          あなたの困りごと・ご要望を送る
+        </h2>
+      </div>
+
+      <!-- フォーム本体 -->
+      <form id="koe-voice-form" onsubmit="handleFormSubmit(event)" class="p-4 sm:p-5 space-y-5" novalidate>
+
+        <!-- 双方向コミュニケーション案内 -->
+        <div class="bg-gradient-to-r from-cyan-50/80 via-blue-50/60 to-emerald-50/80 border border-cyan-200/70 rounded-2xl p-3.5 text-sm text-slate-700 leading-relaxed">
+          <p class="font-bold text-[#0D74D6] mb-0.5">直接お話を伺うことも大切にしています</p>
+          <p>ご連絡先をご記入いただいた方には、<strong>足立区議会議員・太田せいいち</strong>より直接ご連絡し、詳しい状況を伺います。</p>
+        </div>
+
+        <!-- インラインエラーメッセージ領域 -->
+        <div id="form-error-box" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-sm font-semibold text-rose-700"></div>
+
+        <!-- ① 該当地域・住所 -->
+        <div class="space-y-2">
+          <label for="input-town" class="block text-sm font-bold text-slate-700">
+            ① 該当地域・住所
+          </label>
+          <input type="text" id="input-town" placeholder="例：足立区西伊興2丁目 〇〇公園近く" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-3 leading-normal focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A5B5]" />
+        </div>
+
+        <!-- ② 困っていること ＋ 写真添付 -->
+        <div class="space-y-2.5">
+          <label for="input-desc" class="block text-sm font-bold text-slate-700">
+            ② 困っていること・ご要望 <span class="text-rose-500 text-xs font-semibold ml-1">*必須</span>
+          </label>
+          <textarea id="input-desc" rows="4" required placeholder="例：夕方の通学路が暗くて自転車とぶつかりそうになる／バス停にベンチがなくてお年寄りが大変そう…" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 leading-relaxed focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A5B5]"></textarea>
+
+          <!-- 現場の写真添付（任意） -->
+          <div>
+            <label class="inline-flex items-center gap-2 py-2.5 px-3.5 rounded-xl border border-dashed border-[#00A5B5]/60 bg-cyan-50/30 text-[#00838F] text-sm font-semibold cursor-pointer hover:bg-cyan-50 transition">
+              <svg class="w-4 h-4 text-[#00A5B5] shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M4 8C4 6.9 4.9 6 6 6H8.2L9.7 4H14.3L15.8 6H18C19.1 6 20 6.9 20 8V17C20 18.1 19.1 19 18 19H6C4.9 19 4 18.1 4 17V8Z" fill="#00A5B5" fill-opacity="0.2" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="12" cy="12.5" r="3" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span>現場の写真を添付する（任意）</span>
+              <input type="file" id="input-photo" accept="image/*" onchange="handlePhotoPreview(event)" class="hidden" />
+            </label>
+            <div id="photo-preview-area" class="hidden mt-2 relative rounded-xl overflow-hidden h-36 border border-slate-200">
+              <img id="photo-preview-img" src="" alt="添付写真プレビュー" class="w-full h-full object-cover" />
+              <button type="button" onclick="removePhoto()" class="absolute top-2 right-2 bg-slate-900/75 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                削除
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ③ お名前・ご連絡先（任意） -->
+        <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-3.5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span class="text-sm font-bold text-slate-700">③ お名前・ご連絡先（任意）</span>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 whitespace-nowrap">
+              外部には非公開
+            </span>
+          </div>
+
+          <div>
+            <label for="input-author" class="block text-xs font-medium text-slate-600 mb-1">
+              お名前（ニックネーム可）
+            </label>
+            <input type="text" id="input-author" placeholder="例：たけのこママ ／ 西伊興の住民" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 leading-normal focus:outline-none focus:ring-2 focus:ring-[#00A5B5]" />
+          </div>
+
+          <div>
+            <label for="input-contact" class="block text-xs font-medium text-slate-600 mb-1">
+              ご連絡先（<strong class="text-[#06C755]">LINE ID 推奨</strong>・電話やメールも可）
+            </label>
+            <input type="text" id="input-contact" placeholder="例：LINE ID: @xxxx" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 leading-normal focus:outline-none focus:ring-2 focus:ring-[#54B948]" />
+          </div>
+        </div>
+
+        <!-- 送信ボタン -->
+        <button type="submit" id="submit-btn" class="koe-submit-btn w-full py-4 rounded-2xl text-white font-bold text-base tracking-wide flex items-center justify-center gap-2 disabled:opacity-60">
+          <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="none">
+            <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z" fill="white" fill-opacity="0.25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="submit-btn-label">この内容で声を届ける</span>
+        </button>
+
+      </form>
+
+      <!-- 送信完了メッセージ（送信後に切り替わって表示） -->
+      <div id="submit-thanks-view" class="hidden p-6 text-center space-y-4">
+        <div class="w-12 h-12 rounded-full bg-emerald-50 text-[#54B948] border border-emerald-200 flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="text-lg font-bold text-slate-800">貴重な声をお寄せいただきありがとうございます！</h3>
+          <p id="thanks-detail-text" class="text-sm text-slate-600 leading-relaxed">
+            いただいた内容は確かに受け付けました。現地の確認や改善に向けて活用させていただきます。
+          </p>
+        </div>
+        <div class="pt-2">
+          <button type="button" onclick="resetFormView()" class="text-sm font-bold text-[#00A5B5] bg-cyan-50 hover:bg-cyan-100 px-4 py-2.5 rounded-xl transition">
+            別の困りごと・要望を送る
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- フッター -->
+    <!-- ===================================================================== -->
+    <footer class="pt-2 pb-4 text-center">
+      <p class="text-xs text-slate-400">KOE-LiNK｜「こうなったら」を カタチに。</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 【本番設定エリア】運用に合わせてここだけ編集します
+    // =========================================================================
+    // 1. Google Apps Script で発行した「ウェブアプリURL」を下の '' の中に貼り付けてください
+    const GAS_WEBAPP_URL = '';
+
+    // 2. 将来、画面に「届いた声の総数」を表示したくなったら true に変更してください（初期運用は false）
+    const SHOW_TOTAL_COUNT = false;
+
+    // 3. 総数表示を true にした際、これまでの活動で既に受け取っている件数を足す場合は数字を変更
+    const BASE_COUNT_OFFSET = 0;
+    // =========================================================================
+
+    const FONT_SIZE_KEY = 'koelink_font_size_mode';
+    let compressedPhotoBase64 = '';
+    let compressedPhotoName = '';
+
+    function setFontSizeMode(mode) {
+      const isLarge = mode === 'large';
+      document.documentElement.style.fontSize = isLarge ? '20.5px' : '17.5px';
+
+      const btnNormal = document.getElementById('font-btn-normal');
+      const btnLarge = document.getElementById('font-btn-large');
+      if (btnNormal && btnLarge) {
+        if (isLarge) {
+          btnNormal.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold text-slate-600 hover:text-slate-900 transition whitespace-nowrap';
+          btnNormal.setAttribute('aria-pressed', 'false');
+          btnLarge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#00A5B5] text-white shadow-sm transition whitespace-nowrap';
+          btnLarge.setAttribute('aria-pressed', 'true');
+        } else {
+          btnNormal.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#00A5B5] text-white shadow-sm transition whitespace-nowrap';
+          btnNormal.setAttribute('aria-pressed', 'true');
+          btnLarge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold text-slate-600 hover:text-slate-900 transition whitespace-nowrap';
+          btnLarge.setAttribute('aria-pressed', 'false');
+        }
+      }
+      try {
+        localStorage.setItem(FONT_SIZE_KEY, mode);
+      } catch (e) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // ページ立ち上がり時に画面中央の大きなロゴアニメーションを約2.2秒（従来より0.5秒延長）再生してからフェードアウト
+      const splash = document.getElementById('splash-overlay');
+      if (splash) {
+        setTimeout(() => {
+          splash.classList.add('splash-hide');
+        }, 2200);
+      }
+
+      try {
+        const savedFont = localStorage.getItem(FONT_SIZE_KEY);
+        if (savedFont === 'large') {
+          setFontSizeMode('large');
+        }
+      } catch (e) {}
+
+      if (SHOW_TOTAL_COUNT) {
+        const badge = document.getElementById('live-total-badge');
+        if (badge) {
+          badge.classList.remove('hidden');
+          badge.classList.add('inline-flex');
+        }
+        fetchTotalCount();
+      }
+    });
+
+    async function fetchTotalCount() {
+      if (!SHOW_TOTAL_COUNT) return;
+      if (!GAS_WEBAPP_URL) {
+        document.getElementById('live-total-num').textContent = String(BASE_COUNT_OFFSET);
+        return;
+      }
+      try {
+        const res = await fetch(GAS_WEBAPP_URL);
+        const data = await res.json();
+        if (typeof data.count === 'number') {
+          document.getElementById('live-total-num').textContent = String(data.count + BASE_COUNT_OFFSET);
+        }
+      } catch (err) {
+        // 通信失敗時は静かに非表示のままにする
+      }
+    }
+
+    function updateCarouselDots() {
+      const el = document.getElementById('examples-carousel');
+      if (!el) return;
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      const ratio = maxScroll > 0 ? el.scrollLeft / maxScroll : 0;
+      const activeIdx = ratio < 0.33 ? 0 : ratio < 0.75 ? 1 : 2;
+      [0, 1, 2].forEach(i => {
+        const dot = document.getElementById('dot-' + i);
+        if (!dot) return;
+        dot.className = i === activeIdx
+          ? 'w-4 h-1.5 rounded-full bg-[#00A5B5] transition-all'
+          : 'w-1.5 h-1.5 rounded-full bg-slate-300 transition-all';
+      });
+    }
+
+    function scrollToSlide(idx) {
+      const el = document.getElementById('examples-carousel');
+      if (!el) return;
+      const cards = el.querySelectorAll('article');
+      if (cards[idx]) {
+        el.scrollTo({ left: cards[idx].offsetLeft - 14, behavior: 'smooth' });
+      }
+    }
+
+    function handlePhotoPreview(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      compressedPhotoName = file.name || 'photo.jpg';
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 1000;
+          let width = img.width;
+          let height = img.height;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const resizedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
+          compressedPhotoBase64 = resizedDataUrl;
+          document.getElementById('photo-preview-img').src = resizedDataUrl;
+          document.getElementById('photo-preview-area').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removePhoto() {
+      document.getElementById('input-photo').value = '';
+      document.getElementById('photo-preview-area').classList.add('hidden');
+      document.getElementById('photo-preview-img').src = '';
+      compressedPhotoBase64 = '';
+      compressedPhotoName = '';
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+      const errorBox = document.getElementById('form-error-box');
+      const descEl = document.getElementById('input-desc');
+      const desc = descEl.value.trim();
+
+      if (!desc) {
+        errorBox.textContent = '「② 困っていること・ご要望」を入力してください。';
+        errorBox.classList.remove('hidden');
+        descEl.focus();
+        return;
+      }
+      errorBox.classList.add('hidden');
+
+      const town = document.getElementById('input-town').value.trim();
+      const author = document.getElementById('input-author').value.trim();
+      const contact = document.getElementById('input-contact').value.trim();
+
+      const submitBtn = document.getElementById('submit-btn');
+      const submitLabel = document.getElementById('submit-btn-label');
+      submitBtn.disabled = true;
+      submitLabel.textContent = '送信しています...';
+
+      const payload = {
+        town: town,
+        desc: desc,
+        author: author,
+        contact: contact,
+        photoData: compressedPhotoBase64,
+        photoName: compressedPhotoName
+      };
+
+      try {
+        if (GAS_WEBAPP_URL) {
+          const response = await fetch(GAS_WEBAPP_URL, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          if (result.status !== 'ok') {
+            throw new Error(result.message || '送信エラー');
+          }
+          if (SHOW_TOTAL_COUNT && typeof result.totalCount === 'number') {
+            document.getElementById('live-total-num').textContent = String(result.totalCount + BASE_COUNT_OFFSET);
+          }
+        } else {
+          await new Promise(r => setTimeout(r, 400));
+        }
+
+        const detailEl = document.getElementById('thanks-detail-text');
+        const safeAuthorPrefix = author ? `${escapeHtml(author)}さん、` : '';
+        if (contact) {
+          detailEl.innerHTML = `${safeAuthorPrefix}ご記入いただいたご連絡先へ、<strong>足立区議会議員・太田せいいち</strong>より詳しい状況を伺うためご連絡いたします。`;
+        } else {
+          detailEl.textContent = `${author ? author + 'さん、' : ''}いただいた声は確かに受け付けました。現地の確認や改善に向けて活用させていただきます。`;
+        }
+
+        document.getElementById('koe-voice-form').classList.add('hidden');
+        document.getElementById('submit-thanks-view').classList.remove('hidden');
+        document.getElementById('voice-form-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (error) {
+        errorBox.textContent = '送信に失敗しました。電波状況をご確認のうえ、もう一度お試しください。';
+        errorBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitLabel.textContent = 'この内容で声を届ける';
+      }
+    }
+
+    function resetFormView() {
+      document.getElementById('koe-voice-form').reset();
+      document.getElementById('form-error-box').classList.add('hidden');
+      removePhoto();
+      document.getElementById('submit-thanks-view').classList.add('hidden');
+      document.getElementById('coco-voice-form').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
