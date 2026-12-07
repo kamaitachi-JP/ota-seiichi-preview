@@ -1116,9 +1116,9 @@
   }
   .contact-inner {
     display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
+    grid-template-columns: 1.06fr 0.94fr;
     align-items: center;
-    gap: 36px;
+    gap: 32px;
   }
   .contact-cta-row {
     margin-top: 26px;
@@ -1134,6 +1134,43 @@
     display: block;
     filter: drop-shadow(0 6px 14px rgba(4, 38, 50, 0.18));
   }
+  .contact-h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 2.9vw, 33px);
+    font-weight: 700;
+    line-height: 1.38;
+    margin-bottom: 12px;
+  }
+  .contact-steps {
+    display: inline-grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 20px;
+    max-width: 100%;
+  }
+  .contact-step-pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    backdrop-filter: blur(4px);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 11.8px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #FFFFFF;
+    text-align: left;
+    white-space: nowrap;
+  }
+  @media (max-width: 1080px) {
+    .contact-steps {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .contact-step-pill {
+      font-size: 12.5px;
+      padding: 6px 16px;
+    }
+  }
   @media (max-width: 900px) {
     .contact-inner { grid-template-columns: 1fr; gap: 28px; }
     .contact-visual { max-width: 440px; width: 100%; margin: 0 auto; }
@@ -1144,8 +1181,12 @@
     .contact-inner { gap: 24px; }
     .contact-inner > div { min-width: 0; max-width: 100%; }
     .contact-h2 { font-size: 22px; font-feature-settings: "palt" 1; }
-    .contact-steps { grid-template-columns: 1fr; gap: 8px; }
-    .contact-step-pill { font-size: 12px; padding: 6px 14px; }
+    .contact-steps {
+      display: inline-grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .contact-step-pill { font-size: 12px; padding: 6px 16px; }
     .contact-cta-row { margin-top: 20px; }
     .btn-cta-white {
       width: 100%;
@@ -1156,33 +1197,6 @@
       white-space: normal;
       text-align: center;
     }
-  }
-  .contact-h2 {
-    font-family: var(--font-serif);
-    font-size: clamp(24px, 2.9vw, 33px);
-    font-weight: 700;
-    line-height: 1.38;
-    margin-bottom: 12px;
-  }
-  .contact-steps {
-    display: inline-grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-top: 20px;
-    max-width: 100%;
-  }
-  .contact-step-pill {
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.34);
-    backdrop-filter: blur(4px);
-    padding: 6px 16px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: #FFFFFF;
-    text-align: left;
-    white-space: nowrap;
   }
   .btn-cta-white {
     background: #FFFFFF;
