@@ -3,13 +3,235 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>KOE-LiNK｜「こうなったら」を カタチに。</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
   <style>
+
+/* === Static Tailwind CSS (Zero External JS) === */
+*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e2e8f0; }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif; }
+body { margin: 0; line-height: inherit; }
+h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
+button, input, select, textarea { font-family: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; }
+button, [type='button'], [type='submit'] { -webkit-appearance: button; background-color: transparent; background-image: none; cursor: pointer; }
+img, svg { display: block; vertical-align: middle; }
+img { max-width: 100%; height: auto; }
+.scroll-smooth { scroll-behavior: smooth; }
+.scroll-mt-24 { scroll-margin-top: 6rem; }
+.fixed { position: fixed; }
+.sticky { position: sticky; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+.inset-0 { inset: 0px; }
+.top-0 { top: 0px; }
+.top-2 { top: 0.5rem; }
+.right-2 { right: 0.5rem; }
+.z-30 { z-index: 30; }
+.z-50 { z-index: 50; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-1\.5 { margin-top: 0.375rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mb-0\.5 { margin-bottom: 0.125rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.ml-1 { margin-left: 0.25rem; }
+.block { display: block; }
+.inline-block { display: inline-block; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+.hidden { display: none; }
+.h-1\.5 { height: 0.375rem; }
+.h-2 { height: 0.5rem; }
+.h-2\.5 { height: 0.625rem; }
+.h-4 { height: 1rem; }
+.h-5 { height: 1.25rem; }
+.h-6 { height: 1.5rem; }
+.h-12 { height: 3rem; }
+.h-36 { height: 9rem; }
+.h-\[34px\] { height: 34px; }
+.h-auto { height: auto; }
+.h-full { height: 100%; }
+.min-h-screen { min-height: 100vh; }
+.w-1\.5 { width: 0.375rem; }
+.w-2\.5 { width: 0.625rem; }
+.w-4 { width: 1rem; }
+.w-5 { width: 1.25rem; }
+.w-6 { width: 1.5rem; }
+.w-12 { width: 3rem; }
+.w-auto { width: auto; }
+.w-full { width: 100%; }
+.w-\[78vw\] { width: 78vw; }
+.w-\[87\%\] { width: 87%; }
+.min-w-0 { min-width: 0px; }
+.max-w-\[310px\] { max-width: 310px; }
+.max-w-full { max-width: 100%; }
+.max-w-md { max-width: 28rem; }
+.flex-1 { flex: 1 1 0%; }
+.shrink-0 { flex-shrink: 0; }
+.cursor-pointer { cursor: pointer; }
+.select-none { user-select: none; }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-0\.5 { gap: 0.125rem; }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-3\.5 { gap: 0.875rem; }
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+.space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+.overflow-hidden { overflow: hidden; }
+.overflow-visible { overflow: visible; }
+.overflow-x-auto { overflow-x: auto; }
+.whitespace-nowrap { white-space: nowrap; }
+.snap-x { scroll-snap-type: x mandatory; }
+.snap-mandatory { scroll-snap-type: x mandatory; }
+.snap-start { scroll-snap-align: start; }
+.rounded-xl { border-radius: 0.75rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-3xl { border-radius: 1.5rem; }
+.rounded-full { border-radius: 9999px; }
+.border { border-width: 1px; }
+.border-b { border-bottom-width: 1px; }
+.border-t-4 { border-top-width: 4px; }
+.border-dashed { border-style: dashed; }
+.border-\[\#00A5B5\] { border-color: #00A5B5; }
+.border-\[\#00A5B5\]\/60 { border-color: rgba(0, 165, 181, 0.6); }
+.border-amber-200\/80 { border-color: rgba(253, 230, 138, 0.8); }
+.border-blue-200\/80 { border-color: rgba(191, 219, 254, 0.8); }
+.border-cyan-100 { border-color: #cffafe; }
+.border-cyan-100\/80 { border-color: rgba(207, 250, 254, 0.8); }
+.border-cyan-200\/70 { border-color: rgba(165, 243, 252, 0.7); }
+.border-emerald-200 { border-color: #a7f3d0; }
+.border-rose-200 { border-color: #fecdd3; }
+.border-slate-100 { border-color: #f1f5f9; }
+.border-slate-200 { border-color: #e2e8f0; }
+.border-slate-200\/80 { border-color: rgba(226, 232, 240, 0.8); }
+.bg-\[\#00A5B5\] { background-color: #00A5B5; }
+.bg-\[\#54B948\] { background-color: #54B948; }
+.bg-\[\#F4F9FB\] { background-color: #F4F9FB; }
+.bg-amber-50 { background-color: #fffbeb; }
+.bg-blue-50 { background-color: #eff6ff; }
+.bg-cyan-50 { background-color: #ecfeff; }
+.bg-cyan-50\/30 { background-color: rgba(236, 254, 255, 0.3); }
+.bg-emerald-50 { background-color: #ecfdf5; }
+.bg-rose-50 { background-color: #fff1f2; }
+.bg-slate-50\/70 { background-color: rgba(248, 250, 252, 0.7); }
+.bg-slate-50\/90 { background-color: rgba(248, 250, 252, 0.9); }
+.bg-slate-100 { background-color: #f1f5f9; }
+.bg-slate-100\/95 { background-color: rgba(241, 245, 249, 0.95); }
+.bg-slate-300 { background-color: #cbd5e1; }
+.bg-slate-900\/75 { background-color: rgba(15, 23, 42, 0.75); }
+.bg-white { background-color: #ffffff; }
+.bg-white\/95 { background-color: rgba(255, 255, 255, 0.95); }
+.bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-from, transparent), var(--tw-gradient-via, transparent), var(--tw-gradient-to, transparent)); }
+.from-cyan-50\/80 { --tw-gradient-from: rgba(236, 254, 255, 0.8); }
+.via-blue-50\/60 { --tw-gradient-via: rgba(239, 246, 255, 0.6); }
+.to-emerald-50\/80 { --tw-gradient-to: rgba(236, 253, 245, 0.8); }
+.object-cover { object-fit: cover; }
+.p-0\.5 { padding: 0.125rem; }
+.p-3\.5 { padding: 0.875rem; }
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+.px-0\.5 { padding-left: 0.125rem; padding-right: 0.125rem; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.pt-0\.5 { padding-top: 0.125rem; }
+.pt-1 { padding-top: 0.25rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pt-4 { padding-top: 1rem; }
+.pt-5 { padding-top: 1.25rem; }
+.pt-\[env\(safe-area-inset-top\)\] { padding-top: env(safe-area-inset-top); }
+.pb-3\.5 { padding-bottom: 0.875rem; }
+.pb-4 { padding-bottom: 1rem; }
+.text-center { text-align: center; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-\[0\.6875rem\] { font-size: 0.6875rem; }
+.text-\[11px\] { font-size: 11px; }
+.text-\[15px\] { font-size: 15px; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.leading-none { line-height: 1; }
+.leading-tight { line-height: 1.25; }
+.leading-snug { line-height: 1.375; }
+.leading-normal { line-height: 1.5; }
+.leading-relaxed { line-height: 1.625; }
+.tracking-wide { letter-spacing: 0.025em; }
+.text-white { color: #ffffff; }
+.text-\[\#00838F\] { color: #00838F; }
+.text-\[\#00A5B5\] { color: #00A5B5; }
+.text-\[\#06C755\] { color: #06C755; }
+.text-\[\#0D74D6\] { color: #0D74D6; }
+.text-\[\#54B948\] { color: #54B948; }
+.text-amber-800 { color: #92400e; }
+.text-emerald-700 { color: #047857; }
+.text-emerald-800 { color: #065f46; }
+.text-rose-500 { color: #f43f5e; }
+.text-rose-700 { color: #be123c; }
+.text-slate-400 { color: #94a3b8; }
+.text-slate-600 { color: #475569; }
+.text-slate-700 { color: #334155; }
+.text-slate-800 { color: #1e293b; }
+.shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+.backdrop-blur-md { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.duration-300 { transition-duration: 300ms; }
+@keyframes pulse { 50% { opacity: .5; } }
+.animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.hover\:bg-cyan-50:hover { background-color: #ecfeff; }
+.hover\:bg-cyan-100:hover { background-color: #cffafe; }
+.hover\:text-slate-900:hover { color: #0f172a; }
+.hover\:underline:hover { text-decoration-line: underline; }
+.underline { text-decoration-line: underline; }
+.focus\:bg-white:focus { background-color: #ffffff; }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--tw-ring-color, #00A5B5); }
+.focus\:ring-\[\#00A5B5\]:focus { --tw-ring-color: #00A5B5; }
+.focus\:ring-\[\#54B948\]:focus { --tw-ring-color: #54B948; }
+.disabled\:opacity-60:disabled { opacity: 0.6; }
+.group:active .group-active\:scale-95 { transform: scale(0.95); }
+@media (min-width: 640px) {
+  .sm\:h-\[38px\] { height: 38px; }
+  .sm\:w-\[85\%\] { width: 85%; }
+  .sm\:p-5 { padding: 1.25rem; }
+  .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+  .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .sm\:text-\[12px\] { font-size: 12px; }
+  .sm\:text-\[17px\] { font-size: 17px; }
+}
+
     :root {
       --koe-turquoise: #00A5B5;
       --koe-blue: #0D74D6;
@@ -543,7 +765,7 @@
           <label for="input-town" class="block text-sm font-bold text-slate-700">
             ① 該当地域・住所
           </label>
-          <input type="text" id="input-town" placeholder="例：足立区西伊興2丁目 〇〇公園近く" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-3 leading-normal focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A5B5]" />
+          <input type="text" id="input-town" maxlength="100" placeholder="例：足立区西伊興2丁目 〇〇公園近く" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-3 leading-normal focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A5B5]" />
         </div>
 
         <!-- ② 困っていること ＋ 写真添付 -->
@@ -551,7 +773,8 @@
           <label for="input-desc" class="block text-sm font-bold text-slate-700">
             ② 困っていること・ご要望 <span class="text-rose-500 text-xs font-semibold ml-1">*必須</span>
           </label>
-          <textarea id="input-desc" rows="4" required placeholder="例：夕方の通学路が暗くて自転車とぶつかりそうになる／バス停にベンチがなくてお年寄りが大変そう…" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 leading-relaxed focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A5B5]"></textarea>
+          <textarea id="input-desc" rows="4" required maxlength="1000" oninput="updateDescCounter()" placeholder="例：夕方の通学路が暗くて自転車とぶつかりそうになる／バス停にベンチがなくてお年寄りが大変そう…" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 leading-relaxed focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A5B5]"></textarea>
+          <div class="flex justify-between items-center text-xs text-slate-400"><span>※お名前・ご連絡先は下の③欄（任意）にご記入ください</span><span id="desc-char-count">0 / 1000文字</span></div>
 
           <!-- 現場の写真添付（任意） -->
           <div>
@@ -585,15 +808,39 @@
             <label for="input-author" class="block text-xs font-medium text-slate-600 mb-1">
               お名前（ニックネーム可）
             </label>
-            <input type="text" id="input-author" placeholder="例：たけのこママ ／ 西伊興の住民" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 leading-normal focus:outline-none focus:ring-2 focus:ring-[#00A5B5]" />
+            <input type="text" id="input-author" maxlength="50" placeholder="例：たけのこママ ／ 西伊興の住民" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 leading-normal focus:outline-none focus:ring-2 focus:ring-[#00A5B5]" />
           </div>
 
           <div>
             <label for="input-contact" class="block text-xs font-medium text-slate-600 mb-1">
               ご連絡先（<strong class="text-[#06C755]">LINE ID 推奨</strong>・電話やメールも可）
             </label>
-            <input type="text" id="input-contact" placeholder="例：LINE ID: @xxxx" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 leading-normal focus:outline-none focus:ring-2 focus:ring-[#54B948]" />
+            <input type="text" id="input-contact" maxlength="100" placeholder="例：LINE ID: @xxxx" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 leading-normal focus:outline-none focus:ring-2 focus:ring-[#54B948]" />
           </div>
+        </div>
+
+        <!-- Bot対策用ハニーポット（人間には見えません） -->
+        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+          <label for="input-website">ウェブサイト</label>
+          <input type="text" id="input-website" name="website_url" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <!-- プライバシーポリシー確認・同意 -->
+        <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-3.5 space-y-2.5 text-xs text-slate-600 leading-relaxed">
+          <details>
+            <summary class="font-bold text-slate-700 cursor-pointer select-none">個人情報の取り扱いについて（タップで確認）</summary>
+            <div class="mt-2 space-y-1 text-slate-600">
+              <p>・<strong>管理責任者：</strong>足立区議会議員 太田せいいち</p>
+              <p>・<strong>利用目的：</strong>お寄せいただいたご相談の確認・現地調査・ご本人へのご連絡のためにのみ利用します。</p>
+              <p>・<strong>安全管理：</strong>送信内容は暗号化通信で送信され、外部には公開せず厳重に管理します。法令に基づく場合を除き第三者へ提供しません。</p>
+              <p>・<strong>写真の保護：</strong>添付された写真は自動で撮影位置情報（Exif）を除去したうえで保存します。</p>
+              <p>・<strong>削除等の窓口：</strong>送信内容の訂正・削除をご希望の場合は <a href="mailto:seiichi_ota@me.com" class="text-[#00838F] underline">seiichi_ota@me.com</a> までご連絡ください。</p>
+            </div>
+          </details>
+          <label for="input-privacy-agree" class="flex items-start gap-2 cursor-pointer pt-1 text-sm font-bold text-slate-700">
+            <input type="checkbox" id="input-privacy-agree" class="mt-1 shrink-0" style="width:18px;height:18px;accent-color:#00A5B5;" />
+            <span>上記の取り扱いに同意して送信する <span class="text-rose-500 text-xs font-semibold">*必須</span></span>
+          </label>
         </div>
 
         <!-- 送信ボタン -->
@@ -746,10 +993,36 @@
       }
     }
 
+    function updateDescCounter() {
+      const descEl = document.getElementById('input-desc');
+      const cntEl = document.getElementById('desc-char-count');
+      if (descEl && cntEl) {
+        cntEl.textContent = `${descEl.value.length} / 1000文字`;
+      }
+    }
+
     function handlePhotoPreview(event) {
       const file = event.target.files[0];
       if (!file) return;
-      compressedPhotoName = file.name || 'photo.jpg';
+      const errorBox = document.getElementById('form-error-box');
+      if (!file.type || !file.type.startsWith('image/')) {
+        if (errorBox) {
+          errorBox.textContent = '画像ファイル（JPEG・PNG・WebPなど）を選択してください。';
+          errorBox.classList.remove('hidden');
+        }
+        removePhoto();
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        if (errorBox) {
+          errorBox.textContent = '画像サイズが大きすぎます（10MB以下の写真をお選びください）。';
+          errorBox.classList.remove('hidden');
+        }
+        removePhoto();
+        return;
+      }
+      if (errorBox) errorBox.classList.add('hidden');
+      compressedPhotoName = (file.name || 'photo.jpg').slice(0, 80);
 
       const reader = new FileReader();
       reader.onload = function(e) {
@@ -806,17 +1079,37 @@
       const descEl = document.getElementById('input-desc');
       const desc = descEl.value.trim();
 
+      const hpEl = document.getElementById('input-website');
+      const hpVal = hpEl ? hpEl.value.trim() : '';
+      if (hpVal !== '') {
+        return;
+      }
+
       if (!desc) {
         errorBox.textContent = '「② 困っていること・ご要望」を入力してください。';
         errorBox.classList.remove('hidden');
         descEl.focus();
         return;
       }
+      if (desc.length > 1000) {
+        errorBox.textContent = '「② 困っていること・ご要望」は1000文字以内でご入力ください。';
+        errorBox.classList.remove('hidden');
+        descEl.focus();
+        return;
+      }
+
+      const agreeEl = document.getElementById('input-privacy-agree');
+      if (agreeEl && !agreeEl.checked) {
+        errorBox.textContent = '「個人情報の取り扱いに同意して送信する」にチェックを入れてください。';
+        errorBox.classList.remove('hidden');
+        agreeEl.focus();
+        return;
+      }
       errorBox.classList.add('hidden');
 
-      const town = document.getElementById('input-town').value.trim();
-      const author = document.getElementById('input-author').value.trim();
-      const contact = document.getElementById('input-contact').value.trim();
+      const town = document.getElementById('input-town').value.trim().slice(0, 100);
+      const author = document.getElementById('input-author').value.trim().slice(0, 50);
+      const contact = document.getElementById('input-contact').value.trim().slice(0, 100);
 
       const submitBtn = document.getElementById('submit-btn');
       const submitLabel = document.getElementById('submit-btn-label');
@@ -829,7 +1122,8 @@
         author: author,
         contact: contact,
         photoData: compressedPhotoBase64,
-        photoName: compressedPhotoName
+        photoName: compressedPhotoName,
+        website_url: hpVal
       };
 
       try {
@@ -876,8 +1170,9 @@
       document.getElementById('koe-voice-form').reset();
       document.getElementById('form-error-box').classList.add('hidden');
       removePhoto();
+      updateDescCounter();
       document.getElementById('submit-thanks-view').classList.add('hidden');
-      document.getElementById('coco-voice-form').classList.remove('hidden');
+      document.getElementById('koe-voice-form').classList.remove('hidden');
     }
   </script>
 </body>
