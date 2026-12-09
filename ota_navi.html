@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>おおたナビ｜OTA NAVI</title>
   <style>
@@ -1918,7 +1919,8 @@
         </div>
 
         <form id="feedbackForm">
-          <p class="fb-sub">「この実績・Q&Aを載せてほしい」「ここが見づらい」など、お気づきの点を気軽にお寄せください。</p>
+          <p class="fb-sub">「この実績・Q&Aを載せてほしい」「ここが見づらい」など、お気づきの点を気軽にお寄せください。<br><span style="color:#64748B;font-size:12px;">※お名前・電話番号・住所などの個人情報はご記入にならないようお願いいたします。</span></p>
+          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true"><label for="fbWebsite">ウェブサイト</label><input type="text" id="fbWebsite" name="website_url" tabindex="-1" autocomplete="off" /></div>
 
           <span class="fb-label">内容の種類</span>
           <div class="fb-pills" id="fbTypePills">
@@ -1928,7 +1930,7 @@
           </div>
 
           <label for="fbText" class="fb-label">具体的な内容（短文OK）</label>
-          <textarea id="fbText" class="fb-textarea" placeholder="例：〇〇地域の公園整備について載せてほしい／文字をもう少し読みやすくしてほしい"></textarea>
+          <textarea id="fbText" class="fb-textarea" maxlength="500" placeholder="例：〇〇地域の公園整備について載せてほしい／文字をもう少し読みやすくしてほしい"></textarea>
           <div id="fbError" class="fb-error">内容を入力してください。</div>
 
           <label for="fbAge" class="fb-label">年代（任意）</label>
@@ -3084,7 +3086,11 @@
 
     feedbackForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const content = fbText.value.trim();
+      const hp = document.getElementById("fbWebsite");
+      if (hp && hp.value.trim() !== "") {
+        return;
+      }
+      const content = fbText.value.trim().slice(0, 500);
       if (!content) {
         fbError.style.display = "block";
         fbText.focus();
@@ -3097,12 +3103,6 @@
         content: content,
         age: fbAge.value
       };
-
-      try {
-        const prev = JSON.parse(localStorage.getItem("otanavi_feedbacks") || "[]");
-        prev.push(payload);
-        localStorage.setItem("otanavi_feedbacks", JSON.stringify(prev));
-      } catch (_) {}
 
       if (FEEDBACK_ENDPOINT) {
         try {
