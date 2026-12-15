@@ -2372,6 +2372,8 @@
           "知りたい項目をタップしてください。"
         ],
         options: [
+          { label: "公明党はなぜ「消費税減税法案」に反対したの？ 生活に冷たくない？", next: "qa_consumption_tax", icon: "wallet", variant: "warm" },
+          { label: "衆議院の「定数削減」に反対するのは、自分たちの議席を守りたいだけ？", next: "qa_proportional_seats", icon: "shield", variant: "warm" },
           { label: "中道解党後の「政党交付金」への批判は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
           { label: "「選挙協力の解消」や再編への批判をどう受け止める？", next: "qa_cooperation", icon: "help", variant: "warm" },
           { label: "連立離脱から1年、野党としてどう活動している？", next: "qa_opposition", icon: "compass", variant: "warm" },
@@ -2519,6 +2521,44 @@
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
+      },
+
+      qa_consumption_tax: {
+        theme: "warm",
+        icon: "wallet",
+        badges: [{ label: "よくあるご質問", cls: "badge-qa" }, { label: "国政", cls: "badge-national" }],
+        headline: "物価高対策そのものに反対しているのではなく、財源が曖昧で「あとから生活者にツケが回る」不十分な法案だったためです。",
+        points: [
+          "<strong>財源や2年後の対策が不透明だった</strong>：具体的な財源が示されておらず、2年後に税率を戻す際の激変緩和措置や、追加の物価高対策など6項目の修正要求にも政府が応じなかったため、そのまま賛成できませんでした。",
+          "<strong>本当に困っている人に届く支援を重視</strong>：一時的な税率引き下げよりも、現場で即効性があり、低所得世帯や子育て世代に確実に届く支援策（給付や負担軽減など）を組み合わせています。",
+          "<strong>人気取りではなく、責任ある制度設計を優先</strong>：目先の受けを狙うのではなく、社会保障の財源や将来の負担まで見据えて「暮らしを守る実効性」を厳しくチェックしています。"
+        ],
+        options: [
+          { label: "衆議院の「定数削減」に反対するのは、自分たちの議席を守りたいだけ？", next: "qa_proportional_seats", icon: "shield", variant: "warm" },
+          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
+          { label: "暮らし・家計・物価高対策を見る", next: "audience_working", icon: "wallet", variant: "warm" },
+          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
+          { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
+        ]
+      },
+
+      qa_proportional_seats: {
+        theme: "warm",
+        icon: "shield",
+        badges: [{ label: "よくあるご質問", cls: "badge-qa" }, { label: "国政", cls: "badge-national" }],
+        headline: "議席保身ではなく、少数意見や多様な民意を国会に届ける「比例代表」の大切な役割を守るためです。",
+        points: [
+          "<strong>「比例削減」は小さな声の切り捨てにつながる</strong>：小選挙区では落選した側の票（死票）が多くなりますが、比例代表は多様な国民の声を拾い上げるために設けられた仕組みであり、ここを削ると一部の声しか届かなくなります。",
+          "<strong>専門家の多くも懸念を示している</strong>：衆院の委員会での参考人質疑でも、参加した有識者全員が比例定数の削減に否定的な意見を述べており、国民生活にプラスにならないことが指摘されています。",
+          "<strong>まずは「政治とカネ」の改革が先決</strong>：十分な議論もないまま数に任せて選挙制度を変えることより、企業・団体献金の規制など、国民の信頼を取り戻す政治改革こそ優先すべきだと訴えています。"
+        ],
+        options: [
+          { label: "公明党が「政治とカネ」を徹底する理由は？", next: "qa_clean_politics", icon: "shield", variant: "warm" },
+          { label: "公明党はなぜ「消費税減税法案」に反対したの？ 生活に冷たくない？", next: "qa_consumption_tax", icon: "wallet", variant: "warm" },
+          { label: "「選挙協力の解消」や再編への批判は？", next: "qa_cooperation", icon: "help", variant: "warm" },
+          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
+          { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
+        ]
       }
     };
 
@@ -2541,6 +2581,8 @@
     ];
 
     const SHEET_QA_ITEMS = [
+      { label: "公明党はなぜ「消費税減税法案」に反対したの？ 生活に冷たくない？", next: "qa_consumption_tax", icon: "wallet", variant: "warm" },
+      { label: "衆議院の「定数削減」に反対するのは、自分たちの議席を守りたいだけ？", next: "qa_proportional_seats", icon: "shield", variant: "warm" },
       { label: "公明党が「政治とカネ」を徹底する理由は？", next: "qa_clean_politics", icon: "shield", variant: "warm" },
       { label: "公明党は創価学会と政教一致ではないのか？", next: "qa_seikyo", icon: "help", variant: "warm" },
       { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
@@ -2891,7 +2933,9 @@
       qa_philosophy: "公明党の理念「大衆とともに」とネットワーク",
       qa_seikyo: "公明党は創価学会と政教一致ではないのか？",
       qa_manifesto: "どうせ公約なんて守らないでしょ？",
-      qa_clean_politics: "公明党が「政治とカネ」を徹底する理由は？"
+      qa_clean_politics: "公明党が「政治とカネ」を徹底する理由は？",
+      qa_consumption_tax: "公明党はなぜ「消費税減税法案」に反対したの？ 生活に冷たくない？",
+      qa_proportional_seats: "衆議院の「定数削減」に反対するのは、自分たちの議席を守りたいだけ？"
     };
 
     function handleSearch(e) {
