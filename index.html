@@ -614,8 +614,12 @@
     margin-left: -0.45em;
   }
   .cq-sp-br { display: none; }
+  .sp-br { display: none; }
+  @media (max-width: 768px) {
+    .sp-br { display: block; }
+  }
   @media (max-width: 560px) {
-    .origin-quote { font-size: clamp(16px, 4.25vw, 18px); line-height: 1.65; padding-left: 20px; }
+    .origin-quote { font-size: clamp(18px, 4.85vw, 20.5px); line-height: 1.62; padding-left: 16px; }
     .origin-quote .cq-line { display: inline; white-space: normal; }
     .origin-quote .cq-open { margin-left: -0.4em; }
     .cq-sp-br { display: block; height: 0; }
@@ -786,7 +790,8 @@
   .record-foot { font-size: 11.8px; color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: 11px; font-weight: 700; }
   .record-card.is-record .record-foot { border-top-color: var(--orange-line); color: var(--orange-deep); }
   @media (max-width: 768px) {
-    .record-card { flex: 0 0 84vw; max-width: 340px; }
+    .card-slider { margin-right: -22px; padding-right: 22px; gap: 14px; }
+    .record-card { flex: 0 0 78vw; max-width: 310px; }
     .track-head { align-items: center; }
   }
 
@@ -1033,7 +1038,8 @@
     justify-content: center;
   }
   @media (max-width: 768px) {
-    .blog-card { flex: 0 0 85vw; }
+    .blog-list { margin-right: -22px; padding-right: 22px; gap: 14px; }
+    .blog-card { flex: 0 0 78vw; max-width: 310px; }
     .blog-body { padding: 18px 18px 16px; }
   }
 
@@ -1493,7 +1499,7 @@
 <section class="sec sec-white" id="records" style="padding: 80px 0 68px;">
   <div class="wrap">
     <div class="sec-eyebrow">02 / Track Record &amp; Policy</div>
-    <h2 class="sec-h2">1期4年の実績と、次代への政策</h2>
+    <h2 class="sec-h2">1期4年の実績と、<br class="sp-br" />次代への政策</h2>
     <p class="sec-lead">いただいた1,000件の区民相談と、<wbr>本会議一般質問・区長要望を通じた取り組みです。</p>
 
     <!-- 上段：実績（オレンジ系・横スライド） -->
@@ -1666,7 +1672,7 @@
     <div class="otanavi-banner reveal">
       <div class="otanavi-copy">
         <div class="otanavi-kicker">もっと詳しく知りたい方へ</div>
-        <h3 class="otanavi-title">政策・実績学習ツール「おおたナビ」</h3>
+        <h3 class="otanavi-title">政策・実績学習ツール<br class="sp-br" />「おおたナビ」</h3>
         <p class="otanavi-desc">
           太田せいいちの原点や実績のストーリー、<wbr>公明党の取り組み、<wbr>よくあるご質問を<wbr>テーマ別・キーワード検索で<wbr>分かりやすく学べる公式ガイドです。
         </p>
