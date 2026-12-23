@@ -361,8 +361,9 @@
     align-items: center;
   }
   .hero-copy {
-    padding: 52px 32px 48px 0;
+    padding: 64px 32px 60px 0;
   }
+  .hero-sp-cyan { display: none; }
   .hero-role-tag {
     display: inline-flex;
     align-items: center;
@@ -456,30 +457,47 @@
 
   @media (max-width: 960px) {
     .hero { min-height: auto; }
-    .hero-cyan-field {
-      top: auto;
-      left: auto;
+    .hero-cyan-field { display: none; }
+    .hero-inner { display: flex; flex-direction: column; padding: 0 20px; gap: 0; align-items: stretch; }
+    .hero-copy { display: contents; }
+    .hero-head-group { order: 1; padding: 26px 0 6px; }
+    .hero-catch-sub { font-size: clamp(18px, 5.2vw, 24px); white-space: nowrap; margin-bottom: 18px; }
+    .hero-rule { margin-bottom: 14px; }
+    .hero-visual {
+      order: 2;
+      position: relative;
+      align-self: stretch;
+      width: calc(100% + 40px);
+      margin: 0 -20px;
+      padding: 18px 40px 0 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-sp-cyan {
+      display: block;
+      position: absolute;
       right: 0;
       bottom: 0;
       width: 90%;
-      height: 368px;
-      border-top-left-radius: 138px;
-      border-top-right-radius: 0;
+      height: 288px;
+      border-top-left-radius: 130px;
+      background: linear-gradient(155deg, #E2F5FA 0%, #BCE8F4 50%, #99DCEB 100%);
+      z-index: 0;
+      overflow: hidden;
     }
-    .hero-vert-label {
+    .hero-sp-cyan .hero-vert-label {
       display: block;
-      top: 28px;
+      top: 24px;
       right: 12px;
       font-size: 9.5px;
       letter-spacing: 0.22em;
     }
-    .hero-inner { grid-template-columns: 1fr; padding: 0 20px; gap: 0; }
-    .hero-copy { padding: 34px 0 26px; }
-    .hero-catch-sub { font-size: clamp(18px, 5.2vw, 24px); white-space: nowrap; }
-    .hero-lead { margin-bottom: 20px; font-size: 14px; font-feature-settings: "palt" 1; }
+    .hero-portrait { position: relative; z-index: 1; width: 254px; }
+    .hero-lead-group { order: 3; padding: 22px 0 28px; }
+    .hero-lead { margin-bottom: 18px; font-size: 14px; font-feature-settings: "palt" 1; }
     .scroll-cue { display: inline-flex; font-size: 10.5px; }
-    .hero-visual { justify-content: flex-end; padding: 14px 26px 0 0; }
-    .hero-portrait { width: 274px; }
   }
 
   /* ==========================================================================
@@ -1421,17 +1439,24 @@
 
   <div class="hero-inner">
     <div class="hero-copy">
-      <div class="hero-role-tag">公明党 足立区議会議員</div>
-      <h1 class="hero-catch-main">おおいに働く<span class="kern-excl">！</span></h1>
-      <p class="hero-catch-sub">ひとりの声を<span class="kern-comma">、</span>確かなカタチに。</p>
-      <div class="hero-rule"></div>
-      <p class="hero-lead">
-        不妊治療と長女の闘病を支えた父としての原点を胸に。子育て・物価高・通学路の安全から、離れて暮らす親世代の安心まで——毎日の暮らしの小さな不安に、現場から誠実に寄り添います。
-      </p>
-      <a href="#origin" class="scroll-cue">SCROLL TO EXPLORE</a>
+      <div class="hero-head-group">
+        <h1 class="hero-catch-main">おおいに働く<span class="kern-excl">！</span></h1>
+        <p class="hero-catch-sub">ひとりの声を<span class="kern-comma">、</span>確かなカタチに。</p>
+        <div class="hero-rule"></div>
+      </div>
+      <div class="hero-lead-group">
+        <p class="hero-lead">
+          不妊治療と長女の闘病を支えた父としての原点を胸に。子育て・物価高・通学路の安全から、離れて暮らす親世代の安心まで——毎日の暮らしの小さな不安に、現場から誠実に寄り添います。
+        </p>
+        <a href="#origin" class="scroll-cue">SCROLL TO EXPLORE</a>
+      </div>
     </div>
 
     <div class="hero-visual">
+      <div class="hero-sp-cyan" aria-hidden="true">
+        <div class="hero-cyan-glow"></div>
+        <div class="hero-vert-label">SEIICHI OTA — ADACHI WARD ASSEMBLY</div>
+      </div>
       <img class="hero-portrait" data-portrait="1" src="" alt="公明党 足立区議会議員 太田せいいち" />
     </div>
   </div>
