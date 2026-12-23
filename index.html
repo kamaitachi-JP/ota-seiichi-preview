@@ -1085,15 +1085,37 @@
     max-height: 85vh;
     overflow-y: auto;
   }
+  .modal-close-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: flex-end;
+    height: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
   .modal-close {
-    position: absolute;
-    top: 20px; right: 22px;
-    background: var(--canvas);
+    pointer-events: auto;
+    margin-top: -10px;
+    margin-right: -8px;
+    background: rgba(247, 249, 249, 0.94);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     border: 1px solid var(--line);
-    width: 36px; height: 36px;
+    width: 38px; height: 38px;
     border-radius: 50%;
-    font-size: 18px;
+    font-size: 19px;
     color: var(--ink);
+    box-shadow: 0 4px 12px rgba(6, 37, 49, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .modal-close:hover {
+    background: var(--cyan-soft);
+    color: var(--cyan-deep);
   }
 
   /* ==========================================================================
@@ -1584,9 +1606,9 @@
             <div>
               <div class="record-cat-row"><span class="record-cat record-cat-orange">交通安全・まちづくり</span></div>
               <h4 class="record-title">歩道手すり・自転車ナビ・横断歩道・カーブミラーを各地で整備</h4>
-              <p class="record-desc">毛長川歩道の手すり延長（古千谷本町）、保木間堀親水水路の自転車ナビ設置（東伊興）、栗原北住区センター前の横断歩道整備（栗原）、諏訪木第三公園西側のカーブミラー設置（西新井）など、地域の危険箇所を一つひとつ改善しました。</p>
+              <p class="record-desc">毛長川歩道の手すり延長（古千谷）、保木間堀親水水路の自転車ナビ設置（東伊興）、栗原北住区センター前の横断歩道整備（栗原）、諏訪木第三公園西側のカーブミラー設置（西新井）など、地域の危険箇所を一つひとつ改善しました。</p>
             </div>
-            <div class="record-foot">✓ 古千谷本町・東伊興・栗原・西新井で実現</div>
+            <div class="record-foot">✓ 古千谷・東伊興・栗原・西新井で実現</div>
           </div>
         </article>
 
@@ -1942,8 +1964,10 @@
 <!-- Blog Reader Modal -->
 <div class="modal-backdrop" id="blogModal" onclick="if(event.target===this) closePost()">
   <div class="modal-box">
-    <button class="modal-close" onclick="closePost()" aria-label="閉じる">×</button>
-    <div id="mMeta" style="font-family:var(--font-num); font-size:12px; font-weight:700; color:var(--cyan-deep); letter-spacing:0.12em; margin-bottom:8px;"></div>
+    <div class="modal-close-wrap">
+      <button class="modal-close" onclick="closePost()" aria-label="閉じる">×</button>
+    </div>
+    <div id="mMeta" style="font-family:var(--font-num); font-size:12px; font-weight:700; color:var(--cyan-deep); letter-spacing:0.12em; margin-bottom:8px; padding-right:42px;"></div>
     <h3 id="mTitle" style="font-family:var(--font-serif); font-size:22px; font-weight:700; line-height:1.4; margin-bottom:16px;"></h3>
     <div id="mBody" style="font-size:14.5px; color:var(--ink-body); line-height:1.9;"></div>
   </div>
@@ -2110,6 +2134,7 @@
         <a href="https://www.komei.or.jp/km/adachi-oota-seiichi/blog/" target="_blank" rel="noopener" style="color:var(--cyan-deep);font-weight:700;text-decoration:underline;font-size:13.5px;">2023年以前の全記事を公式ブログで見る ↗</a>
       </div>
     `;
+    const _mb = document.querySelector('#blogModal .modal-box'); if (_mb) _mb.scrollTop = 0;
     document.getElementById('blogModal').classList.add('open');
   }
 
@@ -2137,6 +2162,7 @@
       <div class="modal-full-body">${p.fullHtml}</div>
       ${extLink}
     `;
+    const _mb = document.querySelector('#blogModal .modal-box'); if (_mb) _mb.scrollTop = 0;
     document.getElementById('blogModal').classList.add('open');
   }
   function closePost() {
