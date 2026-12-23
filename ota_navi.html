@@ -94,11 +94,11 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-light);
-      padding: 10px 14px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       z-index: 20;
       position: relative;
     }
@@ -113,11 +113,12 @@
       background: linear-gradient(90deg, var(--ota-main) 0%, #06B6D4 65%, var(--warm-bright) 100%);
     }
 
-    /* Pattern 01 Horizontal Lockup */
+    /* Stacked Lockup: おおたナビ on top, OTA NAVI below in one line */
     .brand {
       display: inline-flex;
-      align-items: center;
-      gap: 7px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
       cursor: pointer;
       user-select: none;
       line-height: 1;
@@ -140,38 +141,20 @@
     }
 
     .logo-jp-img {
-      height: 27px;
+      height: 23px;
       width: auto;
       display: block;
       object-fit: contain;
     }
 
-    .logo-divider {
-      width: 1.3px;
-      height: 22px;
-      background-color: #333333;
-      flex-shrink: 0;
-    }
-
-    .logo-en {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 22px;
-      width: 31px;
-      color: #333333;
+    .logo-en-inline {
+      color: #475569;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      font-weight: 500;
-      font-size: 9.5px;
+      font-weight: 600;
+      font-size: 9px;
+      letter-spacing: 0.24em;
       line-height: 1;
-      flex-shrink: 0;
-    }
-
-    .logo-en-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
+      padding-left: 1px;
     }
 
     .header-actions {
@@ -659,7 +642,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--ota-main), var(--warm-bright));
+      background-color: var(--ota-dark);
       display: inline-block;
     }
 
@@ -1849,11 +1832,7 @@
     <header class="app-header">
       <div id="brandHome" class="brand" role="button" tabindex="0" aria-label="おおたナビ トップへ戻る">
         <img src="data:image/png;base64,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" alt="おおたナビ" class="logo-jp-img" />
-        <span class="logo-divider" aria-hidden="true"></span>
-        <span class="logo-en" aria-hidden="true">
-          <span class="logo-en-row"><span>O</span><span>T</span><span>A</span></span>
-          <span class="logo-en-row"><span>N</span><span>A</span><span>V</span><span>I</span></span>
-        </span>
+        <span class="logo-en-inline" aria-hidden="true">OTA NAVI</span>
       </div>
 
       <div class="header-actions">
@@ -2083,8 +2062,8 @@
             items: [
               { label: "人物・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
               { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
-              { label: "主な実績", next: "ota_business", icon: "sparkles", variant: "ota" },
-              { label: "実績一覧", next: "ota_achievements_list", icon: "sparkles", variant: "ota" },
+              { label: "鳥害対策・DX・環境", next: "ota_business", icon: "sparkles", variant: "ota" },
+              { label: "実績一覧（まとめ）", next: "ota_achievements_list", icon: "sparkles", variant: "ota" },
               { label: "これからの政策", next: "ota_future", icon: "compass", variant: "ota" }
             ]
           },
@@ -2125,9 +2104,9 @@
         links: [{ type: "web", label: "太田せいいち公式ページ", url: "https://www.komei.or.jp/km/adachi-oota-seiichi/profile/" }],
         options: [
           { label: "政治家を志した原点（長女の存在）", next: "ota_origin", icon: "user", variant: "ota" },
-          { label: "「訪問型産後ケア」実現ストーリー", next: "ota_sango_care", icon: "heart", variant: "ota" },
-          { label: "鳥害対策「とりコン」・地域密着の実績", next: "ota_business", icon: "briefcase", variant: "ota" },
-          { label: "これからの政策（足立の未来をひらく）", next: "ota_future", icon: "compass", variant: "ota" },
+          { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
+          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "これからの政策", next: "ota_future", icon: "compass", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2145,10 +2124,10 @@
         ],
         links: [{ type: "web", label: "太田せいいち公式ページ", url: "https://www.komei.or.jp/km/adachi-oota-seiichi/profile/" }],
         options: [
-          { label: "実現した子育て実績を見る", next: "ota_childcare", icon: "sparkles", variant: "ota" },
-          { label: "デジタル化・環境・町会支援の実績", next: "ota_business", icon: "briefcase", variant: "ota" },
-          { label: "公園・道路など地域の身近な実績", next: "community_facilities", icon: "building", variant: "ota" },
-          { label: "公明党の子育て・教育実績（国・都・区）", next: "audience_childcare", icon: "baby", variant: "warm" },
+          { label: "子育て・教育の実績（足立区）", next: "ota_childcare", icon: "sparkles", variant: "ota" },
+          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "地域密着の主な実績（歩道・公園・防犯）", next: "community_facilities", icon: "building", variant: "ota" },
+          { label: "子育て・教育", next: "audience_childcare", icon: "baby", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2166,9 +2145,9 @@
         links: [{ type: "web", label: "漫画で読む！訪問型産後ケア（PDF）", url: "manga_sango_care.pdf" }],
         options: [
           { label: "政治家を志した原点（長女の存在）", next: "ota_origin", icon: "user", variant: "ota" },
-          { label: "その他の子育て実績（父親休憩室・療育等）", next: "ota_childcare", icon: "sparkles", variant: "ota" },
-          { label: "鳥害対策「とりコン」・デジタル化・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
-          { label: "これからの政策（足立の未来をひらく）", next: "ota_future", icon: "compass", variant: "ota" },
+          { label: "子育て・教育の実績（足立区）", next: "ota_childcare", icon: "sparkles", variant: "ota" },
+          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "これからの政策", next: "ota_future", icon: "compass", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2185,10 +2164,10 @@
         ],
         links: [{ type: "web", label: "太田せいいち「主な実績」", url: "https://www.komei.or.jp/km/adachi-oota-seiichi/%E4%B8%BB%E3%81%AA%E5%AE%9F%E7%B8%BE/" }],
         options: [
-          { label: "デジタル化・環境・町会支援の実績", next: "ota_business", icon: "briefcase", variant: "ota" },
-          { label: "公園・道路など地域の身近な実績", next: "community_facilities", icon: "building", variant: "ota" },
-          { label: "公明党の子育て・教育実績（国・都・区）", next: "audience_childcare", icon: "baby", variant: "warm" },
-          { label: "奨学金・大学無償化と返還支援を見る", next: "scholarship", icon: "sparkles", variant: "warm" },
+          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "地域密着の主な実績（歩道・公園・防犯）", next: "community_facilities", icon: "building", variant: "ota" },
+          { label: "子育て・教育", next: "audience_childcare", icon: "baby", variant: "warm" },
+          { label: "奨学金・大学無償化と返還支援", next: "scholarship", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2205,10 +2184,10 @@
         ],
         links: [{ type: "web", label: "漫画で読む！カラス被害ゼロへの挑戦（PDF）", url: "manga_karasu_taisaku.pdf" }],
         options: [
-          { label: "「訪問型産後ケア」実現ストーリー", next: "ota_sango_care", icon: "heart", variant: "ota" },
+          { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
           { label: "地域密着の主な実績（歩道・公園・防犯）", next: "community_facilities", icon: "building", variant: "ota" },
-          { label: "これからの政策（足立の未来をひらく）", next: "ota_future", icon: "compass", variant: "ota" },
-          { label: "太田せいいちの子育て実績（父親休憩室等）", next: "ota_childcare", icon: "sparkles", variant: "ota" },
+          { label: "これからの政策", next: "ota_future", icon: "compass", variant: "ota" },
+          { label: "子育て・教育の実績（足立区）", next: "ota_childcare", icon: "sparkles", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2225,10 +2204,10 @@
         ],
         links: [{ type: "web", label: "太田せいいち公式ページ", url: "https://www.komei.or.jp/km/adachi-oota-seiichi/profile/" }],
         options: [
-          { label: "「訪問型産後ケア」実現ストーリー", next: "ota_sango_care", icon: "heart", variant: "ota" },
-          { label: "鳥害対策「とりコン」・デジタル化・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
+          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
           { label: "地域密着の主な実績（歩道・公園・防犯）", next: "community_facilities", icon: "building", variant: "ota" },
-          { label: "奨学金・大学無償化と返還支援を見る", next: "scholarship", icon: "sparkles", variant: "warm" },
+          { label: "奨学金・大学無償化と返還支援", next: "scholarship", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2250,10 +2229,10 @@
         ],
         links: [{ type: "web", label: "太田せいいち「主な実績」", url: "https://www.komei.or.jp/km/adachi-oota-seiichi/%E4%B8%BB%E3%81%AA%E5%AE%9F%E7%B8%BE/" }],
         options: [
-          { label: "「訪問型産後ケア」実現ストーリー", next: "ota_sango_care", icon: "heart", variant: "ota" },
-          { label: "鳥害対策「とりコン」・デジタル化・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
+          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
           { label: "地域密着の主な実績（歩道・公園・防犯）", next: "community_facilities", icon: "building", variant: "ota" },
-          { label: "これからの政策（足立の未来をひらく）", next: "ota_future", icon: "compass", variant: "ota" },
+          { label: "これからの政策", next: "ota_future", icon: "compass", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2271,9 +2250,9 @@
         ],
         links: [{ type: "video", label: "代表選出ニュース動画", url: "https://www.youtube.com/watch?v=sbeGJ1SUVRg" }, { type: "web", label: "岡本みつなり公式サイト", url: "https://www.m-okamoto.jp/" }],
         options: [
-          { label: "奨学金・大学無償化と返還支援を見る", next: "scholarship", icon: "sparkles", variant: "warm" },
-          { label: "野党としての1年と公明党の役割（Q&A）", next: "qa_opposition", icon: "help", variant: "warm" },
-          { label: "暮らし・家計・物価高対策を見る", next: "audience_working", icon: "wallet", variant: "warm" },
+          { label: "奨学金・大学無償化と返還支援", next: "scholarship", icon: "sparkles", variant: "warm" },
+          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "help", variant: "warm" },
+          { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2292,9 +2271,9 @@
         ],
         links: [{ type: "web", label: "公明党公式 実績一覧", url: "https://www.komei.or.jp/komeinews/p373594/" }],
         options: [
-          { label: "奨学金・大学無償化と返還支援を詳しく見る", next: "scholarship", icon: "sparkles", variant: "warm" },
-          { label: "太田せいいちの子育て実績を見る", next: "ota_childcare", icon: "sparkles", variant: "ota" },
-          { label: "暮らし・家計・物価高対策を見る", next: "audience_working", icon: "wallet", variant: "warm" },
+          { label: "奨学金・大学無償化と返還支援", next: "scholarship", icon: "sparkles", variant: "warm" },
+          { label: "子育て・教育の実績（足立区）", next: "ota_childcare", icon: "sparkles", variant: "ota" },
+          { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2313,10 +2292,10 @@
         ],
         links: [{ type: "video", label: "公式ショート動画（奨学金返還）", url: "https://www.youtube.com/shorts/H9wmTta3WyM" }, { type: "web", label: "公明党公式 解説記事", url: "https://www.komei.or.jp/komeinews/p349371/" }],
         options: [
-          { label: "子育て・教育のまとめに戻る", next: "audience_childcare", icon: "baby", variant: "warm" },
-          { label: "岡本みつなり代表の若者支援・足立での活動", next: "okamoto_leader", icon: "star", variant: "warm" },
-          { label: "太田せいいちの子育て実績を見る", next: "ota_childcare", icon: "sparkles", variant: "ota" },
-          { label: "暮らし・家計・物価高対策を見る", next: "audience_working", icon: "wallet", variant: "warm" },
+          { label: "子育て・教育", next: "audience_childcare", icon: "baby", variant: "warm" },
+          { label: "岡本みつなり代表と足立区", next: "okamoto_leader", icon: "star", variant: "warm" },
+          { label: "子育て・教育の実績（足立区）", next: "ota_childcare", icon: "sparkles", variant: "ota" },
+          { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2333,9 +2312,9 @@
         ],
         links: [{ type: "web", label: "公明党公式 暮らしの実績", url: "https://www.komei.or.jp/komeinews/p373594/" }],
         options: [
-          { label: "岡本代表の経済・足立での取り組み", next: "okamoto_leader", icon: "star", variant: "warm" },
-          { label: "太田せいいちのデジタル化・環境対策", next: "ota_business", icon: "briefcase", variant: "ota" },
-          { label: "子育て・教育・給食無償化を見る", next: "audience_childcare", icon: "baby", variant: "warm" },
+          { label: "岡本みつなり代表と足立区", next: "okamoto_leader", icon: "star", variant: "warm" },
+          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "子育て・教育", next: "audience_childcare", icon: "baby", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2354,9 +2333,9 @@
         links: [{ type: "web", label: "公明党公式 都政の実績", url: "https://www.komei.or.jp/komeinews/p430532/" }],
         options: [
           { label: "がん対策・高額療養費・補聴器支援", next: "senior_medical", icon: "medical", variant: "warm" },
-          { label: "防犯・地域交通などの安全対策", next: "community_safety", icon: "shield", variant: "warm" },
-          { label: "暮らし・家計・物価高対策を見る", next: "audience_working", icon: "wallet", variant: "warm" },
-          { label: "公園・図書館など身近な施設の実績", next: "community_facilities", icon: "building", variant: "ota" },
+          { label: "踏切解消・地域交通・気象防災", next: "community_safety", icon: "shield", variant: "warm" },
+          { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
+          { label: "地域密着の主な実績（歩道・公園・防犯）", next: "community_facilities", icon: "building", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2373,10 +2352,10 @@
         ],
         links: [{ type: "web", label: "公明党公式 実績ページ", url: "https://www.komei.or.jp/komeinews/p373594/" }],
         options: [
-          { label: "医療・シニア支援のトップへ戻る", next: "audience_senior", icon: "medical", variant: "warm" },
-          { label: "防犯・地域交通などの安全対策", next: "community_safety", icon: "shield", variant: "warm" },
-          { label: "暮らし・家計・物価高対策を見る", next: "audience_working", icon: "wallet", variant: "warm" },
-          { label: "太田せいいちのプロフィール・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
+          { label: "医療・シニア", next: "audience_senior", icon: "medical", variant: "warm" },
+          { label: "踏切解消・地域交通・気象防災", next: "community_safety", icon: "shield", variant: "warm" },
+          { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
+          { label: "人物・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2393,10 +2372,10 @@
         ],
         links: [{ type: "web", label: "太田せいいち「主な実績」", url: "https://www.komei.or.jp/km/adachi-oota-seiichi/%E4%B8%BB%E3%81%AA%E5%AE%9F%E7%B8%BE/" }],
         options: [
-          { label: "公園・図書館など身近な施設の実績", next: "community_facilities", icon: "building", variant: "ota" },
+          { label: "地域密着の主な実績（歩道・公園・防犯）", next: "community_facilities", icon: "building", variant: "ota" },
           { label: "踏切解消・地域交通・気象防災", next: "community_safety", icon: "shield", variant: "warm" },
-          { label: "太田せいいちのデジタル化・環境対策", next: "ota_business", icon: "briefcase", variant: "ota" },
-          { label: "医療・シニア・介護の支援を見る", next: "audience_senior", icon: "medical", variant: "warm" },
+          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "医療・シニア", next: "audience_senior", icon: "medical", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2416,10 +2395,10 @@
         ],
         links: [{ type: "web", label: "太田せいいち「主な実績」", url: "https://www.komei.or.jp/km/adachi-oota-seiichi/%E4%B8%BB%E3%81%AA%E5%AE%9F%E7%B8%BE/" }],
         options: [
-          { label: "防犯・防災・地域交通の対策を見る", next: "community_safety", icon: "shield", variant: "warm" },
-          { label: "太田せいいちのデジタル化・環境対策", next: "ota_business", icon: "briefcase", variant: "ota" },
-          { label: "太田せいいちの子育て実績を見る", next: "ota_childcare", icon: "sparkles", variant: "ota" },
-          { label: "太田せいいちのプロフィールを見る", next: "ota_profile_menu", icon: "user", variant: "ota" },
+          { label: "踏切解消・地域交通・気象防災", next: "community_safety", icon: "shield", variant: "warm" },
+          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "子育て・教育の実績（足立区）", next: "ota_childcare", icon: "sparkles", variant: "ota" },
+          { label: "人物・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2436,10 +2415,10 @@
         ],
         links: [{ type: "web", label: "足立区議会 質問記録", url: "https://www.gikai-adachi.jp/g07_Shitsumon_s.asp?sflg=3&kaigi=126&SrchID=299" }],
         options: [
-          { label: "防災・まちづくりのトップへ戻る", next: "audience_community", icon: "shield", variant: "warm" },
-          { label: "公園・図書館など身近な施設の実績", next: "community_facilities", icon: "building", variant: "ota" },
-          { label: "医療・シニア・介護の支援を見る", next: "audience_senior", icon: "medical", variant: "warm" },
-          { label: "太田せいいちのプロフィールを見る", next: "ota_profile_menu", icon: "user", variant: "ota" },
+          { label: "防災・まちづくり", next: "audience_community", icon: "shield", variant: "warm" },
+          { label: "地域密着の主な実績（歩道・公園・防犯）", next: "community_facilities", icon: "building", variant: "ota" },
+          { label: "医療・シニア", next: "audience_senior", icon: "medical", variant: "warm" },
+          { label: "人物・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2457,11 +2436,11 @@
         options: [
           { label: "公明党はなぜ「消費税減税法案」に反対したの？ 生活に冷たくない？", next: "qa_consumption_tax", icon: "wallet", variant: "warm" },
           { label: "衆議院の「定数削減」に反対するのは、自分たちの議席を守りたいだけ？", next: "qa_proportional_seats", icon: "shield", variant: "warm" },
-          { label: "中道解党後の「政党交付金」への批判は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
-          { label: "「選挙協力の解消」や再編への批判をどう受け止める？", next: "qa_cooperation", icon: "help", variant: "warm" },
-          { label: "連立離脱から1年、野党としてどう活動している？", next: "qa_opposition", icon: "compass", variant: "warm" },
-          { label: "公明党の理念「大衆とともに」とネットワークとは？", next: "qa_philosophy", icon: "sparkles", variant: "warm" },
-          { label: "岡本みつなり代表と足立区の関わりは？", next: "okamoto_leader", icon: "star", variant: "warm" },
+          { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
+          { label: "「選挙協力の解消」や再編への批判は？", next: "qa_cooperation", icon: "help", variant: "warm" },
+          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
+          { label: "公明党の理念「大衆とともに」とネットワーク", next: "qa_philosophy", icon: "sparkles", variant: "warm" },
+          { label: "岡本みつなり代表と足立区", next: "okamoto_leader", icon: "star", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2478,9 +2457,9 @@
         ],
         links: [{ type: "video", label: "いさ進一 政党交付金の解説動画", url: "https://www.youtube.com/watch?v=vLvfWiFYTdg" }, { type: "web", label: "公明党公式 再結集ニュース", url: "https://www.komei.or.jp/komeinews/p513653/" }],
         options: [
-          { label: "「選挙協力の解消」への疑問と説明を見る", next: "qa_cooperation", icon: "help", variant: "warm" },
-          { label: "野党としての1年と公明党の役割を見る", next: "qa_opposition", icon: "compass", variant: "warm" },
-          { label: "公明党と創価学会は政教一致では？", next: "qa_seikyo", icon: "help", variant: "warm" },
+          { label: "「選挙協力の解消」や再編への批判は？", next: "qa_cooperation", icon: "help", variant: "warm" },
+          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
+          { label: "公明党は創価学会と政教一致ではないのか？", next: "qa_seikyo", icon: "help", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2498,9 +2477,9 @@
         ],
         links: [{ type: "video", label: "党大会後 新執行部会見動画", url: "https://www.youtube.com/watch?v=jB7K0AzTOM4" }, { type: "web", label: "公明党公式 再結集ニュース", url: "https://www.komei.or.jp/komeinews/p513614/" }],
         options: [
-          { label: "中道解党後の「政党交付金」の説明を見る", next: "qa_subsidy", icon: "wallet", variant: "warm" },
-          { label: "野党としての1年と公明党の役割を見る", next: "qa_opposition", icon: "compass", variant: "warm" },
-          { label: "岡本みつなり代表と足立区の関わり", next: "okamoto_leader", icon: "star", variant: "warm" },
+          { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
+          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
+          { label: "岡本みつなり代表と足立区", next: "okamoto_leader", icon: "star", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2518,10 +2497,10 @@
         ],
         links: [{ type: "web", label: "公明党公式「連立政権に区切り」", url: "https://www.komei.or.jp/komeinews/p457920/" }],
         options: [
-          { label: "中道解党後の「政党交付金」の説明を見る", next: "qa_subsidy", icon: "wallet", variant: "warm" },
-          { label: "「選挙協力の解消」への説明を見る", next: "qa_cooperation", icon: "help", variant: "warm" },
+          { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
+          { label: "「選挙協力の解消」や再編への批判は？", next: "qa_cooperation", icon: "help", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
-          { label: "岡本みつなり代表について見る", next: "okamoto_leader", icon: "star", variant: "warm" },
+          { label: "岡本みつなり代表と足立区", next: "okamoto_leader", icon: "star", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2538,10 +2517,10 @@
         ],
         links: [{ type: "web", label: "公明党公式 再結集・理念", url: "https://www.komei.or.jp/komeinews/p513653/" }],
         options: [
-          { label: "公明党と創価学会は政教一致では？", next: "qa_seikyo", icon: "help", variant: "warm" },
+          { label: "公明党は創価学会と政教一致ではないのか？", next: "qa_seikyo", icon: "help", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
           { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
-          { label: "太田せいいちのプロフィール・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
+          { label: "人物・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2579,7 +2558,7 @@
         links: [{ type: "web", label: "早大「参院選2025 できばえ調査」", url: "https://waseda-idi.jp/archives/3078" }],
         options: [
           { label: "公明党が「政治とカネ」を徹底する理由は？", next: "qa_clean_politics", icon: "shield", variant: "warm" },
-          { label: "公明党と創価学会は政教一致では？", next: "qa_seikyo", icon: "help", variant: "warm" },
+          { label: "公明党は創価学会と政教一致ではないのか？", next: "qa_seikyo", icon: "help", variant: "warm" },
           { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
           { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
@@ -2619,7 +2598,7 @@
         options: [
           { label: "衆議院の「定数削減」に反対するのは、自分たちの議席を守りたいだけ？", next: "qa_proportional_seats", icon: "shield", variant: "warm" },
           { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
-          { label: "暮らし・家計・物価高対策を見る", next: "audience_working", icon: "wallet", variant: "warm" },
+          { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2648,8 +2627,8 @@
     const SHEET_OTA_ITEMS = [
       { label: "人物・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
       { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
-      { label: "主な実績", next: "ota_business", icon: "sparkles", variant: "ota" },
-      { label: "実績一覧", next: "ota_achievements_list", icon: "sparkles", variant: "ota" },
+      { label: "鳥害対策・DX・環境", next: "ota_business", icon: "sparkles", variant: "ota" },
+      { label: "実績一覧（まとめ）", next: "ota_achievements_list", icon: "sparkles", variant: "ota" },
       { label: "これからの政策", next: "ota_future", icon: "compass", variant: "ota" },
       { label: "子育て・教育の実績（足立区）", next: "ota_childcare", icon: "sparkles", variant: "ota" },
       { label: "地域密着の主な実績（歩道・公園・防犯）", next: "community_facilities", icon: "building", variant: "ota" }
@@ -2870,7 +2849,6 @@
       head.className = "inline-next-head";
       head.innerHTML = `
         <span class="inline-next-title"><span class="inline-next-dot"></span>つづけて見る・戻る</span>
-        <span class="inline-next-hint">タップで移動</span>
       `;
       wrap.appendChild(head);
 
@@ -2897,10 +2875,6 @@
             () => resetAllHistory()
           ));
         } else {
-          wrap.appendChild(createAllViewedNotice(
-            "関連する話題はすべてご覧いただきました",
-            "まだご覧になっていない他の話題もあります。"
-          ));
           unvisitedAll.slice(0, 3).forEach(id => {
             const targetNode = NODES[id];
             const label = NODE_TITLES[id] || targetNode.headline;
@@ -2963,16 +2937,29 @@
         });
 
         if (renderedCount === 0) {
-          optionsContainer.appendChild(createAllViewedNotice(
-            "すべての話題をご覧いただきました",
-            "右上の「テーマ」ボタンから、いつでも各話題を見返せます。"
-          ));
+          const unvisitedAll = getUnvisitedTopicIds();
           const list = document.createElement("div");
           list.className = "opt-list";
-          list.appendChild(createOptionButton(
-            { label: "最初から見直す", next: "root", icon: "back", variant: "neutral" },
-            () => resetAllHistory()
-          ));
+          if (unvisitedAll.length === 0) {
+            optionsContainer.appendChild(createAllViewedNotice(
+              "すべての話題をご覧いただきました",
+              "右上の「テーマ」ボタンから、いつでも各話題を見返せます。"
+            ));
+            list.appendChild(createOptionButton(
+              { label: "最初から見直す", next: "root", icon: "back", variant: "neutral" },
+              () => resetAllHistory()
+            ));
+          } else {
+            unvisitedAll.slice(0, 4).forEach(id => {
+              const targetNode = NODES[id];
+              const label = NODE_TITLES[id] || targetNode.headline;
+              const variant = targetNode.theme === "ota" ? "ota" : "warm";
+              list.appendChild(createOptionButton(
+                { label, next: id, icon: targetNode.icon || "sparkles", variant },
+                () => selectNode(id, label, variant === "warm")
+              ));
+            });
+          }
           optionsContainer.appendChild(list);
         }
       } else if (node.options) {
@@ -2999,14 +2986,8 @@
               { label: "最初から見直す", next: "root", icon: "back", variant: "neutral" },
               () => resetAllHistory()
             ));
-          } else {
-            optionsContainer.appendChild(createAllViewedNotice(
-              "この一覧の話題はすべてご覧いただきました",
-              "他のテーマもぜひご覧ください。"
-            ));
-            if (rootOpt) {
-              list.appendChild(createOptionButton(rootOpt, () => selectNode(rootOpt.next, rootOpt.label, false)));
-            }
+          } else if (rootOpt) {
+            list.appendChild(createOptionButton(rootOpt, () => selectNode(rootOpt.next, rootOpt.label, false)));
           }
         }
         optionsContainer.appendChild(list);
@@ -3075,6 +3056,9 @@
     }
 
     function handleGoBack() {
+      if (currentView && currentView.id && currentView.id !== "root" && currentView.id !== "qa_menu") {
+        visitedNodeIds.delete(currentView.id);
+      }
       if (navHistory.length === 0) {
         resetToRoot();
         return;
@@ -3103,21 +3087,21 @@
     }
 
     const NODE_TITLES = {
-      ota_profile_menu: "太田せいいちの人物・経歴",
-      ota_origin: "太田せいいちが政治家を志した原点",
-      ota_sango_care: "「訪問型産後ケア」実現ストーリー",
-      ota_childcare: "太田せいいちの子育て実績（父親休憩室・療育等）",
-      ota_business: "鳥害対策「とりコン」・デジタル化・環境の実績",
-      ota_future: "これからの政策（足立の未来をひらく 3つの柱）",
-      ota_achievements_list: "太田せいいち 実績一覧",
+      ota_profile_menu: "人物・原点",
+      ota_origin: "政治家を志した原点（長女の存在）",
+      ota_sango_care: "訪問型産後ケア",
+      ota_childcare: "子育て・教育の実績（足立区）",
+      ota_business: "鳥害対策・DX・環境",
+      ota_future: "これからの政策",
+      ota_achievements_list: "実績一覧（まとめ）",
       okamoto_leader: "岡本みつなり代表と足立区",
-      audience_childcare: "子育て・教育の取り組み（国・都・区）",
+      audience_childcare: "子育て・教育",
       scholarship: "奨学金・大学無償化と返還支援",
-      audience_working: "暮らし・家計・物価高対策",
-      audience_senior: "医療・福祉・シニア支援",
+      audience_working: "暮らし・物価高",
+      audience_senior: "医療・シニア",
       senior_medical: "がん対策・高額療養費・補聴器支援",
-      audience_community: "防災・防犯・地域のまちづくり",
-      community_facilities: "公園・図書館・学習センターなど身近な施設",
+      audience_community: "防災・まちづくり",
+      community_facilities: "地域密着の主な実績（歩道・公園・防犯）",
       community_safety: "踏切解消・地域交通・気象防災",
       qa_subsidy: "中道解党後の「政党交付金」は？",
       qa_cooperation: "「選挙協力の解消」や再編への批判は？",
