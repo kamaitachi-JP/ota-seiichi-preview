@@ -113,12 +113,12 @@
       background: linear-gradient(90deg, var(--ota-main) 0%, #06B6D4 65%, var(--warm-bright) 100%);
     }
 
-    /* Stacked Lockup: おおたナビ on top, OTA NAVI below in one line */
+    /* Stacked Lockup: おおたナビ on top, OTA NAVI centered below */
     .brand {
       display: inline-flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
+      align-items: center;
+      gap: 3px;
       cursor: pointer;
       user-select: none;
       line-height: 1;
@@ -141,7 +141,7 @@
     }
 
     .logo-jp-img {
-      height: 23px;
+      height: 30px;
       width: auto;
       display: block;
       object-fit: contain;
@@ -151,15 +151,16 @@
       color: #475569;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
       font-weight: 600;
-      font-size: 9px;
-      letter-spacing: 0.24em;
+      font-size: 11px;
+      letter-spacing: 0.38em;
+      padding-left: 0.38em;
       line-height: 1;
-      padding-left: 1px;
+      text-align: center;
     }
 
     .header-actions {
       display: flex;
-      align-items: center;
+      align-items: stretch;
       gap: 6px;
       flex-shrink: 0;
     }
@@ -230,22 +231,24 @@
       border: 1px solid var(--border-light);
       background-color: var(--bg-surface);
       color: var(--text-body);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 12.5px;
-      font-weight: 700;
+      border-radius: 12px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      gap: 3px;
       transition: all 0.16s ease;
       white-space: nowrap;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 
     .hdr-btn svg {
-      width: 14px;
-      height: 14px;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
     }
 
@@ -2060,7 +2063,7 @@
             style: "ota",
             layout: "2col",
             items: [
-              { label: "人物・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
+              { label: "プロフィール", next: "ota_profile_menu", icon: "user", variant: "ota" },
               { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
               { label: "鳥害対策・DX・環境", next: "ota_business", icon: "sparkles", variant: "ota" },
               { label: "実績一覧（まとめ）", next: "ota_achievements_list", icon: "sparkles", variant: "ota" },
@@ -2237,27 +2240,6 @@
         ]
       },
 
-      // --- 岡本みつなり代表と足立区 ---
-      okamoto_leader: {
-        theme: "warm",
-        icon: "star",
-        badges: [{ label: "国政", cls: "badge-national" }, { label: "足立区", cls: "badge-adachi" }],
-        headline: "2026年10月に公明党代表に就任。東京29区（足立区西部・荒川区）が地元地盤",
-        points: [
-          "<strong>足立区と深い縁を持つ代表</strong>：岡本みつなり衆院議員は、東京29区（足立区西部・荒川区全域）を地盤として活動し、2026年10月の党大会で公明党の代表に選出されました。",
-          "<strong>金融・経済の専門家としての実績</strong>：ゴールドマン・サックス証券出身。元財務副大臣としてNISA・iDeCoの大幅拡充をリードしたほか、若者の奨学金拡充や中小企業の賃上げ支援に注力しています。",
-          "<strong>荒川・足立の水害対策と地域連携</strong>：水害リスクの高い荒川・足立の貯水池整備やインフラ強化に奔走。太田せいいち区議とも地元で連携し、国の議論へ現場の声を届けています。"
-        ],
-        links: [{ type: "video", label: "代表選出ニュース動画", url: "https://www.youtube.com/watch?v=sbeGJ1SUVRg" }, { type: "web", label: "岡本みつなり公式サイト", url: "https://www.m-okamoto.jp/" }],
-        options: [
-          { label: "奨学金・大学無償化と返還支援", next: "scholarship", icon: "sparkles", variant: "warm" },
-          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "help", variant: "warm" },
-          { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
-          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
-          { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
-        ]
-      },
-
       // --- 公明党の実績（分野別） ---
       audience_childcare: {
         theme: "warm",
@@ -2293,7 +2275,6 @@
         links: [{ type: "video", label: "公式ショート動画（奨学金返還）", url: "https://www.youtube.com/shorts/H9wmTta3WyM" }, { type: "web", label: "公明党公式 解説記事", url: "https://www.komei.or.jp/komeinews/p349371/" }],
         options: [
           { label: "子育て・教育", next: "audience_childcare", icon: "baby", variant: "warm" },
-          { label: "岡本みつなり代表と足立区", next: "okamoto_leader", icon: "star", variant: "warm" },
           { label: "子育て・教育の実績（足立区）", next: "ota_childcare", icon: "sparkles", variant: "ota" },
           { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
@@ -2312,7 +2293,6 @@
         ],
         links: [{ type: "web", label: "公明党公式 暮らしの実績", url: "https://www.komei.or.jp/komeinews/p373594/" }],
         options: [
-          { label: "岡本みつなり代表と足立区", next: "okamoto_leader", icon: "star", variant: "warm" },
           { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
           { label: "子育て・教育", next: "audience_childcare", icon: "baby", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
@@ -2355,7 +2335,7 @@
           { label: "医療・シニア", next: "audience_senior", icon: "medical", variant: "warm" },
           { label: "踏切解消・地域交通・気象防災", next: "community_safety", icon: "shield", variant: "warm" },
           { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
-          { label: "人物・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
+          { label: "プロフィール", next: "ota_profile_menu", icon: "user", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2398,7 +2378,7 @@
           { label: "踏切解消・地域交通・気象防災", next: "community_safety", icon: "shield", variant: "warm" },
           { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
           { label: "子育て・教育の実績（足立区）", next: "ota_childcare", icon: "sparkles", variant: "ota" },
-          { label: "人物・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
+          { label: "プロフィール", next: "ota_profile_menu", icon: "user", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2418,7 +2398,7 @@
           { label: "防災・まちづくり", next: "audience_community", icon: "shield", variant: "warm" },
           { label: "地域密着の主な実績（歩道・公園・防犯）", next: "community_facilities", icon: "building", variant: "ota" },
           { label: "医療・シニア", next: "audience_senior", icon: "medical", variant: "warm" },
-          { label: "人物・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
+          { label: "プロフィール", next: "ota_profile_menu", icon: "user", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2438,9 +2418,7 @@
           { label: "衆議院の「定数削減」に反対するのは、自分たちの議席を守りたいだけ？", next: "qa_proportional_seats", icon: "shield", variant: "warm" },
           { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
           { label: "「選挙協力の解消」や再編への批判は？", next: "qa_cooperation", icon: "help", variant: "warm" },
-          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
           { label: "公明党の理念「大衆とともに」とネットワーク", next: "qa_philosophy", icon: "sparkles", variant: "warm" },
-          { label: "岡本みつなり代表と足立区", next: "okamoto_leader", icon: "star", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2458,7 +2436,6 @@
         links: [{ type: "video", label: "いさ進一 政党交付金の解説動画", url: "https://www.youtube.com/watch?v=vLvfWiFYTdg" }, { type: "web", label: "公明党公式 再結集ニュース", url: "https://www.komei.or.jp/komeinews/p513653/" }],
         options: [
           { label: "「選挙協力の解消」や再編への批判は？", next: "qa_cooperation", icon: "help", variant: "warm" },
-          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
           { label: "公明党は創価学会と政教一致ではないのか？", next: "qa_seikyo", icon: "help", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
@@ -2478,29 +2455,7 @@
         links: [{ type: "video", label: "党大会後 新執行部会見動画", url: "https://www.youtube.com/watch?v=jB7K0AzTOM4" }, { type: "web", label: "公明党公式 再結集ニュース", url: "https://www.komei.or.jp/komeinews/p513614/" }],
         options: [
           { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
-          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
-          { label: "岡本みつなり代表と足立区", next: "okamoto_leader", icon: "star", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
-          { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
-        ]
-      },
-
-      qa_opposition: {
-        theme: "warm",
-        icon: "compass",
-        badges: [{ label: "よくあるご質問", cls: "badge-qa" }, { label: "国政", cls: "badge-national" }],
-        headline: "2025年10月に26年の連立に区切り。「与党経験を持つ野党」として合意形成の軸を担う",
-        points: [
-          "<strong>連立離脱の決断（2025年10月）</strong>：26年間続いた自民党との連立政権に区切りをつけ、公明党らしく生活者目線・中道改革の旗を鮮明にするため野党へ転じました。",
-          "<strong>他党にはない「実現ノウハウ」</strong>：長年与党として予算編成や法案成立を担ってきた知見を持つ唯一の野党として、反対のための反対ではなく、現実的な対案で政策を動かします。",
-          "<strong>区政・都政での実践力は変わらず</strong>：足立区議会や東京都議会では引き続き地域密着の推進力として、区民の暮らしに直結する施策を前進させています。"
-        ],
-        links: [{ type: "web", label: "公明党公式「連立政権に区切り」", url: "https://www.komei.or.jp/komeinews/p457920/" }],
-        options: [
-          { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
-          { label: "「選挙協力の解消」や再編への批判は？", next: "qa_cooperation", icon: "help", variant: "warm" },
-          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
-          { label: "岡本みつなり代表と足立区", next: "okamoto_leader", icon: "star", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2519,8 +2474,7 @@
         options: [
           { label: "公明党は創価学会と政教一致ではないのか？", next: "qa_seikyo", icon: "help", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
-          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
-          { label: "人物・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
+          { label: "プロフィール", next: "ota_profile_menu", icon: "user", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2540,7 +2494,6 @@
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
           { label: "公明党の理念「大衆とともに」とネットワーク", next: "qa_philosophy", icon: "sparkles", variant: "warm" },
           { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
-          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2560,7 +2513,6 @@
           { label: "公明党が「政治とカネ」を徹底する理由は？", next: "qa_clean_politics", icon: "shield", variant: "warm" },
           { label: "公明党は創価学会と政教一致ではないのか？", next: "qa_seikyo", icon: "help", variant: "warm" },
           { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
-          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2578,7 +2530,6 @@
         links: [{ type: "web", label: "公明党公式「参院に献金規制法案を提出」", url: "https://www.komei.or.jp/komeinews/p516427/" }],
         options: [
           { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
-          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
           { label: "公明党の理念「大衆とともに」とネットワーク", next: "qa_philosophy", icon: "sparkles", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
@@ -2597,7 +2548,6 @@
         ],
         options: [
           { label: "衆議院の「定数削減」に反対するのは、自分たちの議席を守りたいだけ？", next: "qa_proportional_seats", icon: "shield", variant: "warm" },
-          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
           { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
@@ -2618,14 +2568,14 @@
           { label: "公明党が「政治とカネ」を徹底する理由は？", next: "qa_clean_politics", icon: "shield", variant: "warm" },
           { label: "公明党はなぜ「消費税減税法案」に反対したの？ 生活に冷たくない？", next: "qa_consumption_tax", icon: "wallet", variant: "warm" },
           { label: "「選挙協力の解消」や再編への批判は？", next: "qa_cooperation", icon: "help", variant: "warm" },
-          { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       }
     };
 
     const SHEET_OTA_ITEMS = [
-      { label: "人物・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
+      { label: "プロフィール", next: "ota_profile_menu", icon: "user", variant: "ota" },
+      { label: "政治家を志した原点（長女の存在）", next: "ota_origin", icon: "user", variant: "ota" },
       { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
       { label: "鳥害対策・DX・環境", next: "ota_business", icon: "sparkles", variant: "ota" },
       { label: "実績一覧（まとめ）", next: "ota_achievements_list", icon: "sparkles", variant: "ota" },
@@ -2639,8 +2589,7 @@
       { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
       { label: "医療・シニア", next: "audience_senior", icon: "medical", variant: "warm" },
       { label: "防災・まちづくり", next: "audience_community", icon: "shield", variant: "warm" },
-      { label: "奨学金・大学無償化と返還支援", next: "scholarship", icon: "sparkles", variant: "warm" },
-      { label: "岡本みつなり代表と足立区", next: "okamoto_leader", icon: "star", variant: "warm" }
+      { label: "奨学金・大学無償化と返還支援", next: "scholarship", icon: "sparkles", variant: "warm" }
     ];
 
     const SHEET_QA_ITEMS = [
@@ -2651,7 +2600,6 @@
       { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
       { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
       { label: "「選挙協力の解消」や再編への批判は？", next: "qa_cooperation", icon: "help", variant: "warm" },
-      { label: "連立離脱から1年、野党としてどう活動？", next: "qa_opposition", icon: "compass", variant: "warm" },
       { label: "公明党の理念「大衆とともに」とネットワーク", next: "qa_philosophy", icon: "sparkles", variant: "warm" }
     ];
 
@@ -3087,14 +3035,13 @@
     }
 
     const NODE_TITLES = {
-      ota_profile_menu: "人物・原点",
+      ota_profile_menu: "プロフィール",
       ota_origin: "政治家を志した原点（長女の存在）",
       ota_sango_care: "訪問型産後ケア",
       ota_childcare: "子育て・教育の実績（足立区）",
       ota_business: "鳥害対策・DX・環境",
       ota_future: "これからの政策",
       ota_achievements_list: "実績一覧（まとめ）",
-      okamoto_leader: "岡本みつなり代表と足立区",
       audience_childcare: "子育て・教育",
       scholarship: "奨学金・大学無償化と返還支援",
       audience_working: "暮らし・物価高",
@@ -3105,7 +3052,6 @@
       community_safety: "踏切解消・地域交通・気象防災",
       qa_subsidy: "中道解党後の「政党交付金」は？",
       qa_cooperation: "「選挙協力の解消」や再編への批判は？",
-      qa_opposition: "連立離脱から1年、野党としてどう活動？",
       qa_philosophy: "公明党の理念「大衆とともに」とネットワーク",
       qa_seikyo: "公明党は創価学会と政教一致ではないのか？",
       qa_manifesto: "どうせ公約なんて守らないでしょ？",
