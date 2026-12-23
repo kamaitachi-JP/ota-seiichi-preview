@@ -48,12 +48,12 @@
     }
 
     body.font-large {
-      --fs-title: 23px;
-      --fs-body: 19.5px;
-      --fs-sub: 15.5px;
-      --fs-btn: 17.5px;
-      --fs-badge: 13.5px;
-      --fs-link: 14.5px;
+      --fs-title: 24px;
+      --fs-body: 20px;
+      --fs-sub: 16px;
+      --fs-btn: 19px;
+      --fs-badge: 14.5px;
+      --fs-link: 15.5px;
     }
 
     * {
@@ -184,20 +184,20 @@
     /* Compact Stacked Font Size Toggle: 文字 on top, [標準|大] below */
     .font-seg-btn {
       appearance: none;
-      border: 1px solid var(--border-light);
+      border: 1.5px solid #CBD5E1;
       background-color: var(--bg-subtle);
-      border-radius: 10px;
-      padding: 3px 4px 4px;
+      border-radius: 12px;
+      padding: 4px 6px 5px;
       cursor: pointer;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       transition: border-color 0.15s ease, transform 0.14s ease;
     }
 
     .font-seg-btn:hover {
-      border-color: #CBD5E1;
+      border-color: #94A3B8;
     }
 
     .font-seg-btn:active {
@@ -205,26 +205,26 @@
     }
 
     .font-seg-label {
-      font-size: 9.5px;
+      font-size: 11.5px;
       font-weight: 800;
-      color: var(--text-muted);
+      color: var(--text-body);
       line-height: 1;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
 
     .font-seg-pills {
       display: inline-flex;
       background-color: #E2E8F0;
-      border-radius: 6px;
-      padding: 1.5px;
-      gap: 1.5px;
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
     }
 
     .font-pill {
-      font-size: 10.5px;
+      font-size: 13.5px;
       font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 4.5px;
+      padding: 3.5px 9px;
+      border-radius: 5.5px;
       color: var(--text-muted);
       line-height: 1.15;
       transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -992,11 +992,16 @@
     .opt-group-header {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: var(--fs-badge);
+      gap: 7px;
+      font-size: 15.5px;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       padding-left: 2px;
+      margin-bottom: 2px;
+    }
+
+    body.font-large .opt-group-header {
+      font-size: 18px;
     }
 
     .opt-group-header.group-ota {
@@ -1008,9 +1013,10 @@
     }
 
     .group-dot {
-      width: 7px;
-      height: 7px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
+      flex-shrink: 0;
     }
 
     .group-ota .group-dot {
@@ -1070,15 +1076,66 @@
     }
 
     body.font-large .opt-grid-2col .opt-btn {
-      padding: 9px 7px;
-      gap: 5px;
-      font-size: 15px;
-      letter-spacing: -0.03em;
+      padding: 11px 8px;
+      gap: 6px;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
     }
 
     body.font-large .opt-grid-2col .opt-icon {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
+    }
+
+    /* Compact list style for single-screen screenshot (e.g. 実績一覧) */
+    .bot-card.compact-list {
+      padding: 13px 15px 14px;
+    }
+    .bot-card.compact-list .card-headline {
+      font-size: 18px;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    body.font-large .bot-card.compact-list .card-headline {
+      font-size: 21px;
+    }
+    .bot-card.compact-list .card-points li {
+      font-size: 14px;
+      line-height: 1.48;
+      margin-bottom: 5px;
+      padding-left: 15px;
+    }
+    body.font-large .bot-card.compact-list .card-points li {
+      font-size: 16.5px;
+      line-height: 1.5;
+    }
+    .bot-card.compact-list .card-points li::before {
+      top: 7px;
+      width: 6px;
+      height: 6px;
+    }
+
+    /* Completion notice when all options/topics have been viewed */
+    .all-viewed-box {
+      background-color: #F0FDF4;
+      border: 1.5px solid #BBF7D0;
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .all-viewed-title {
+      font-size: var(--fs-btn);
+      font-weight: 800;
+      color: #166534;
+      margin: 0 0 3px;
+    }
+    .all-viewed-sub {
+      font-size: var(--fs-sub);
+      color: #15803D;
+      margin: 0;
+      line-height: 1.45;
     }
 
     .opt-btn.variant-ota {
@@ -2027,6 +2084,7 @@
               { label: "人物・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
               { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
               { label: "主な実績", next: "ota_business", icon: "sparkles", variant: "ota" },
+              { label: "実績一覧", next: "ota_achievements_list", icon: "sparkles", variant: "ota" },
               { label: "これからの政策", next: "ota_future", icon: "compass", variant: "ota" }
             ]
           },
@@ -2171,6 +2229,31 @@
           { label: "鳥害対策「とりコン」・デジタル化・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
           { label: "地域密着の主な実績（歩道・公園・防犯）", next: "community_facilities", icon: "building", variant: "ota" },
           { label: "奨学金・大学無償化と返還支援を見る", next: "scholarship", icon: "sparkles", variant: "warm" },
+          { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
+        ]
+      },
+
+      ota_achievements_list: {
+        theme: "ota",
+        icon: "sparkles",
+        compactList: true,
+        badges: [{ label: "太田せいいち", cls: "badge-ota" }, { label: "実績一覧", cls: "badge-adachi" }],
+        headline: "太田せいいち 主な実績一覧（1期4年）",
+        points: [
+          "<strong>訪問型産後ケアの実現・拡充</strong>（流産・死産も対象／初年度316人利用）",
+          "<strong>赤ちゃん休憩室の父親利用環境</strong>を整備（区施設）",
+          "<strong>鳥害対策「とりコン」設置</strong>（古千谷本町2丁目など／舗装予算確保）",
+          "<strong>区政・町会・事業者のDX支援</strong>／<strong>リチウムイオン電池の行政回収</strong>",
+          "<strong>古千谷・栗原・西新井</strong>：毛長川手すり延長／栗原北横断歩道／諏訪木第三公園カーブミラー／西新井センター期日前投票（2027年〜）／西新井西公園桜植樹（2027年予定）",
+          "<strong>東伊興・西伊興</strong>：水路沿い自転車ナビ／東伊興住区センター分館改修／舎人公園遊具拡充・子どもバスケコート整備",
+          "<strong>伊興</strong>：伊興2丁目団地フェンス・5丁目団地手すり設置／伊興地域学習センター改修（福祉避難所）／図書館自動貸出機"
+        ],
+        links: [{ type: "web", label: "太田せいいち「主な実績」", url: "https://www.komei.or.jp/km/adachi-oota-seiichi/%E4%B8%BB%E3%81%AA%E5%AE%9F%E7%B8%BE/" }],
+        options: [
+          { label: "「訪問型産後ケア」実現ストーリー", next: "ota_sango_care", icon: "heart", variant: "ota" },
+          { label: "鳥害対策「とりコン」・デジタル化・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "地域密着の主な実績（歩道・公園・防犯）", next: "community_facilities", icon: "building", variant: "ota" },
+          { label: "これからの政策（足立の未来をひらく）", next: "ota_future", icon: "compass", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2563,20 +2646,21 @@
     };
 
     const SHEET_OTA_ITEMS = [
-      { label: "太田せいいちの人物・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
-      { label: "「訪問型産後ケア」実現ストーリー", next: "ota_sango_care", icon: "heart", variant: "ota" },
+      { label: "人物・原点", next: "ota_profile_menu", icon: "user", variant: "ota" },
+      { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
+      { label: "主な実績", next: "ota_business", icon: "sparkles", variant: "ota" },
+      { label: "実績一覧", next: "ota_achievements_list", icon: "sparkles", variant: "ota" },
+      { label: "これからの政策", next: "ota_future", icon: "compass", variant: "ota" },
       { label: "子育て・教育の実績（足立区）", next: "ota_childcare", icon: "sparkles", variant: "ota" },
-      { label: "鳥害対策「とりコン」・デジタル化・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
-      { label: "地域密着の主な実績（歩道・公園・防犯）", next: "community_facilities", icon: "building", variant: "ota" },
-      { label: "これからの政策（足立の未来をひらく）", next: "ota_future", icon: "compass", variant: "ota" }
+      { label: "地域密着の主な実績（歩道・公園・防犯）", next: "community_facilities", icon: "building", variant: "ota" }
     ];
 
     const SHEET_KOMEI_ITEMS = [
-      { label: "子育て・教育の取り組み", next: "audience_childcare", icon: "baby", variant: "warm" },
+      { label: "子育て・教育", next: "audience_childcare", icon: "baby", variant: "warm" },
+      { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
+      { label: "医療・シニア", next: "audience_senior", icon: "medical", variant: "warm" },
+      { label: "防災・まちづくり", next: "audience_community", icon: "shield", variant: "warm" },
       { label: "奨学金・大学無償化と返還支援", next: "scholarship", icon: "sparkles", variant: "warm" },
-      { label: "暮らし・家計・物価高対策", next: "audience_working", icon: "wallet", variant: "warm" },
-      { label: "医療・福祉・シニア支援", next: "audience_senior", icon: "medical", variant: "warm" },
-      { label: "防災・防犯・地域のまちづくり", next: "audience_community", icon: "shield", variant: "warm" },
       { label: "岡本みつなり代表と足立区", next: "okamoto_leader", icon: "star", variant: "warm" }
     ];
 
@@ -2654,7 +2738,8 @@
 
       const card = document.createElement("article");
       const themeCls = node.theme === "warm" ? "theme-warm" : node.theme === "hero" ? "theme-hero" : "";
-      card.className = `bot-card ${themeCls}`.trim();
+      const compactCls = node.compactList ? "compact-list" : "";
+      card.className = `bot-card ${themeCls} ${compactCls}`.trim();
 
       const hasBadges = Array.isArray(node.badges) && node.badges.length > 0;
       const hasIcon = Boolean(node.icon && ICONS[node.icon]);
@@ -2756,6 +2841,24 @@
       chatArea.querySelectorAll(".inline-next-wrap").forEach(el => el.remove());
     }
 
+    const visitedNodeIds = new Set();
+
+    function getUnvisitedTopicIds() {
+      return Object.keys(NODES).filter(id => id !== "root" && id !== "qa_menu" && !visitedNodeIds.has(id));
+    }
+
+    function createAllViewedNotice(titleText, subText) {
+      const box = document.createElement("div");
+      box.className = "all-viewed-box";
+      box.innerHTML = `<p class="all-viewed-title">${titleText}</p><p class="all-viewed-sub">${subText}</p>`;
+      return box;
+    }
+
+    function resetAllHistory() {
+      visitedNodeIds.clear();
+      resetToRoot(true);
+    }
+
     function appendInlineNextOptions(node) {
       removeInlineNextBlocks();
       if (!node.options || node.options.length === 0) return;
@@ -2771,13 +2874,47 @@
       `;
       wrap.appendChild(head);
 
+      const unvisitedOpts = node.options.filter(opt => opt.next !== "root" && !visitedNodeIds.has(opt.next));
+      const rootOpt = node.options.find(opt => opt.next === "root") || { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" };
+
       const list = document.createElement("div");
       list.className = "opt-list";
-      node.options.forEach(opt => {
-        list.appendChild(createOptionButton(opt, () => selectNode(opt.next, opt.label, opt.variant === "warm")));
-      });
-      wrap.appendChild(list);
 
+      if (unvisitedOpts.length > 0) {
+        unvisitedOpts.forEach(opt => {
+          list.appendChild(createOptionButton(opt, () => selectNode(opt.next, opt.label, opt.variant === "warm")));
+        });
+        list.appendChild(createOptionButton(rootOpt, () => selectNode(rootOpt.next, rootOpt.label, false)));
+      } else {
+        const unvisitedAll = getUnvisitedTopicIds();
+        if (unvisitedAll.length === 0) {
+          wrap.appendChild(createAllViewedNotice(
+            "すべての話題をご覧いただきました",
+            "上にスクロールすると、これまで開いたカードを見返せます。"
+          ));
+          list.appendChild(createOptionButton(
+            { label: "最初から見直す", next: "root", icon: "back", variant: "neutral" },
+            () => resetAllHistory()
+          ));
+        } else {
+          wrap.appendChild(createAllViewedNotice(
+            "関連する話題はすべてご覧いただきました",
+            "まだご覧になっていない他の話題もあります。"
+          ));
+          unvisitedAll.slice(0, 3).forEach(id => {
+            const targetNode = NODES[id];
+            const label = NODE_TITLES[id] || targetNode.headline;
+            const variant = targetNode.theme === "ota" ? "ota" : "warm";
+            list.appendChild(createOptionButton(
+              { label, next: id, icon: targetNode.icon || "sparkles", variant },
+              () => selectNode(id, label, variant === "warm")
+            ));
+          });
+          list.appendChild(createOptionButton(rootOpt, () => selectNode(rootOpt.next, rootOpt.label, false)));
+        }
+      }
+
+      wrap.appendChild(list);
       chatArea.appendChild(wrap);
     }
 
@@ -2793,7 +2930,17 @@
       optionsContainer.innerHTML = "";
 
       if (node.groupedOptions) {
+        let renderedCount = 0;
         node.groupedOptions.forEach(group => {
+          const filteredItems = group.items.filter(opt => {
+            if (opt.next === "qa_menu") {
+              return SHEET_QA_ITEMS.some(q => !visitedNodeIds.has(q.next));
+            }
+            return !visitedNodeIds.has(opt.next);
+          });
+          if (filteredItems.length === 0) return;
+          renderedCount += filteredItems.length;
+
           const groupEl = document.createElement("div");
           groupEl.className = "opt-group";
 
@@ -2807,19 +2954,61 @@
           const grid = document.createElement("div");
           grid.className = group.layout === "2col" ? "opt-grid-2col" : "opt-list";
 
-          group.items.forEach(opt => {
+          filteredItems.forEach(opt => {
             grid.appendChild(createOptionButton(opt, () => selectNode(opt.next, opt.label, opt.variant === "warm")));
           });
 
           groupEl.appendChild(grid);
           optionsContainer.appendChild(groupEl);
         });
+
+        if (renderedCount === 0) {
+          optionsContainer.appendChild(createAllViewedNotice(
+            "すべての話題をご覧いただきました",
+            "右上の「テーマ」ボタンから、いつでも各話題を見返せます。"
+          ));
+          const list = document.createElement("div");
+          list.className = "opt-list";
+          list.appendChild(createOptionButton(
+            { label: "最初から見直す", next: "root", icon: "back", variant: "neutral" },
+            () => resetAllHistory()
+          ));
+          optionsContainer.appendChild(list);
+        }
       } else if (node.options) {
         const list = document.createElement("div");
         list.className = "opt-list";
-        node.options.forEach(opt => {
-          list.appendChild(createOptionButton(opt, () => selectNode(opt.next, opt.label, opt.variant === "warm")));
-        });
+        const nonRootOpts = node.options.filter(opt => opt.next !== "root" && !visitedNodeIds.has(opt.next));
+        const rootOpt = node.options.find(opt => opt.next === "root");
+
+        if (nonRootOpts.length > 0) {
+          nonRootOpts.forEach(opt => {
+            list.appendChild(createOptionButton(opt, () => selectNode(opt.next, opt.label, opt.variant === "warm")));
+          });
+          if (rootOpt) {
+            list.appendChild(createOptionButton(rootOpt, () => selectNode(rootOpt.next, rootOpt.label, false)));
+          }
+        } else {
+          const unvisitedAll = getUnvisitedTopicIds();
+          if (unvisitedAll.length === 0) {
+            optionsContainer.appendChild(createAllViewedNotice(
+              "すべての話題をご覧いただきました",
+              "右上の「テーマ」ボタンから、いつでも各話題を見返せます。"
+            ));
+            list.appendChild(createOptionButton(
+              { label: "最初から見直す", next: "root", icon: "back", variant: "neutral" },
+              () => resetAllHistory()
+            ));
+          } else {
+            optionsContainer.appendChild(createAllViewedNotice(
+              "この一覧の話題はすべてご覧いただきました",
+              "他のテーマもぜひご覧ください。"
+            ));
+            if (rootOpt) {
+              list.appendChild(createOptionButton(rootOpt, () => selectNode(rootOpt.next, rootOpt.label, false)));
+            }
+          }
+        }
         optionsContainer.appendChild(list);
       }
     }
@@ -2859,17 +3048,19 @@
 
       if (nodeId === "qa_menu") {
         currentView = { id: "qa_menu", label: "よくあるご質問", isWarm: true };
+        const unvisitedQaCount = SHEET_QA_ITEMS.filter(q => !visitedNodeIds.has(q.next)).length;
         const qaOpts = [
           ...SHEET_QA_ITEMS,
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ];
         renderNodeOptions({ options: qaOpts }, "よくあるご質問を選ぶ");
-        setDockMode(true, false, `よくある質問（${SHEET_QA_ITEMS.length}件）`);
+        setDockMode(true, false, `よくある質問（残り${unvisitedQaCount}件）`);
         return;
       }
 
       const node = NODES[nodeId];
       if (!node) return;
+      visitedNodeIds.add(nodeId);
       currentView = { id: nodeId, label: userLabel || NODE_TITLES[nodeId] || "", isWarm };
 
       const userRow = userLabel ? appendUserBubble(userLabel, isWarm) : null;
@@ -2918,6 +3109,7 @@
       ota_childcare: "太田せいいちの子育て実績（父親休憩室・療育等）",
       ota_business: "鳥害対策「とりコン」・デジタル化・環境の実績",
       ota_future: "これからの政策（足立の未来をひらく 3つの柱）",
+      ota_achievements_list: "太田せいいち 実績一覧",
       okamoto_leader: "岡本みつなり代表と足立区",
       audience_childcare: "子育て・教育の取り組み（国・都・区）",
       scholarship: "奨学金・大学無償化と返還支援",
