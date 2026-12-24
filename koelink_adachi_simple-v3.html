@@ -458,6 +458,62 @@ img { max-width: 100%; height: auto; }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* おおたナビと同等のセグメント式文字サイズ切替ボタン */
+    .font-seg-btn {
+      appearance: none;
+      border: 1.5px solid #CBD5E1;
+      background-color: #F8FAFC;
+      border-radius: 12px;
+      padding: 4px 6px 5px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, transform 0.14s ease;
+    }
+    .font-seg-btn:hover {
+      border-color: #94A3B8;
+    }
+    .font-seg-btn:active {
+      transform: scale(0.96);
+    }
+    .font-seg-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #334155;
+      line-height: 1;
+      letter-spacing: 0.05em;
+    }
+    .font-seg-pills {
+      display: inline-flex;
+      background-color: #E2E8F0;
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .font-pill {
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 3.5px 9px;
+      border-radius: 5.5px;
+      color: #64748B;
+      line-height: 1.15;
+      white-space: nowrap;
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .font-pill.active-norm {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+    }
+    .font-pill.active-lg {
+      background-color: #00A5B5;
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(0, 165, 181, 0.25);
+    }
   </style>
 </head>
 <body class="min-h-screen">
@@ -580,30 +636,14 @@ img { max-width: 100%; height: auto; }
         </a>
       </div>
 
-      <!-- 右端：縦積み文字サイズ調整ユニット（「文字」を上段、「標準 | 大」を下段に配置） -->
-      <div class="shrink-0 flex flex-col items-center space-y-1" role="group" aria-label="文字の大きさ調整">
-        <span class="text-[11px] font-bold text-slate-600 leading-none select-none whitespace-nowrap">文字</span>
-        <div class="inline-flex items-center gap-0.5 bg-slate-100/95 border border-slate-200/80 rounded-full p-0.5">
-          <button
-            type="button"
-            id="font-btn-normal"
-            onclick="setFontSizeMode('normal')"
-            aria-pressed="true"
-            class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#00A5B5] text-white shadow-sm transition whitespace-nowrap"
-          >
-            標準
-          </button>
-          <button
-            type="button"
-            id="font-btn-large"
-            onclick="setFontSizeMode('large')"
-            aria-pressed="false"
-            class="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-slate-600 hover:text-slate-900 transition whitespace-nowrap"
-          >
-            大
-          </button>
-        </div>
-      </div>
+      <!-- 右端：縦積み文字サイズ調整ユニット（「文字」を上段、「標準 | 大」を下段に配置・おおたナビ同等サイズ） -->
+      <button type="button" id="fontToggleBtn" onclick="toggleFontSizeMode()" class="font-seg-btn" aria-label="文字サイズを標準と大で切り替える" aria-pressed="false">
+        <span class="font-seg-label">文字</span>
+        <span class="font-seg-pills">
+          <span id="pillNorm" class="font-pill active-norm">標準</span>
+          <span id="pillLarge" class="font-pill">大</span>
+        </span>
+      </button>
 
     </div>
   </header>
@@ -773,7 +813,7 @@ img { max-width: 100%; height: auto; }
 
           <!-- 現場の写真添付（任意） -->
           <div>
-            <label class="inline-flex items-center gap-2 py-2.5 px-3.5 rounded-xl border border-dashed border-[#00A5B5]/60 bg-cyan-50/30 text-[#00838F] text-sm font-semibold cursor-pointer hover:bg-cyan-50 transition">
+            <label class="flex items-center justify-center gap-2 w-full py-3 px-3.5 rounded-xl border border-dashed border-[#00A5B5]/60 bg-cyan-50/30 text-[#00838F] text-sm font-semibold cursor-pointer hover:bg-cyan-50 transition">
               <svg class="w-4 h-4 text-[#00A5B5] shrink-0" viewBox="0 0 24 24" fill="none">
                 <path d="M4 8C4 6.9 4.9 6 6 6H8.2L9.7 4H14.3L15.8 6H18C19.1 6 20 6.9 20 8V17C20 18.1 19.1 19 18 19H6C4.9 19 4 18.1 4 17V8Z" fill="#00A5B5" fill-opacity="0.2" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
                 <circle cx="12" cy="12.5" r="3" stroke="currentColor" stroke-width="2"/>
@@ -821,7 +861,7 @@ img { max-width: 100%; height: auto; }
             <div class="min-w-0 flex-1 space-y-0.5">
               <p class="text-xs font-bold text-[#00838F] tracking-wide">足立区議会議員</p>
               <p class="text-lg font-bold text-slate-800 leading-tight">太田せいいち</p>
-              <p class="text-sm font-bold text-[#0D74D6] leading-snug pt-1">直接お話を伺うことを<br />大切にしています</p>
+              <p class="font-bold text-[#0D74D6] leading-snug pt-1" style="font-size: 0.8125rem; letter-spacing: -0.02em;">直接お話をうかがうことを<br />大切にしています</p>
             </div>
           </div>
           <p class="text-sm text-slate-600 leading-relaxed pt-2.5" style="border-top: 1px solid rgba(165, 243, 252, 0.7);">
@@ -838,7 +878,7 @@ img { max-width: 100%; height: auto; }
         <!-- プライバシーポリシー確認・同意 -->
         <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-3.5 space-y-2.5 text-xs text-slate-600 leading-relaxed">
           <details>
-            <summary class="font-bold text-slate-700 cursor-pointer select-none">個人情報の取り扱いについて（タップで確認）</summary>
+            <summary class="font-bold text-slate-700 cursor-pointer select-none">個人情報の取り扱いについて<br />（タップで確認）</summary>
             <div class="mt-2 space-y-1 text-slate-600">
               <p>・<strong>管理責任者：</strong>足立区議会議員 太田せいいち</p>
               <p>・<strong>利用目的：</strong>お寄せいただいたご相談の確認・現地調査・ご本人へのご連絡のためにのみ利用します。</p>
@@ -912,28 +952,35 @@ img { max-width: 100%; height: auto; }
     let compressedPhotoBase64 = '';
     let compressedPhotoName = '';
 
+    let currentFontSizeMode = 'normal';
+
     function setFontSizeMode(mode) {
       const isLarge = mode === 'large';
+      currentFontSizeMode = isLarge ? 'large' : 'normal';
       document.documentElement.style.fontSize = isLarge ? '20.5px' : '17.5px';
 
-      const btnNormal = document.getElementById('font-btn-normal');
-      const btnLarge = document.getElementById('font-btn-large');
-      if (btnNormal && btnLarge) {
+      const toggleBtn = document.getElementById('fontToggleBtn');
+      const pillNorm = document.getElementById('pillNorm');
+      const pillLarge = document.getElementById('pillLarge');
+      if (pillNorm && pillLarge) {
         if (isLarge) {
-          btnNormal.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold text-slate-600 hover:text-slate-900 transition whitespace-nowrap';
-          btnNormal.setAttribute('aria-pressed', 'false');
-          btnLarge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#00A5B5] text-white shadow-sm transition whitespace-nowrap';
-          btnLarge.setAttribute('aria-pressed', 'true');
+          pillNorm.className = 'font-pill';
+          pillLarge.className = 'font-pill active-lg';
         } else {
-          btnNormal.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#00A5B5] text-white shadow-sm transition whitespace-nowrap';
-          btnNormal.setAttribute('aria-pressed', 'true');
-          btnLarge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold text-slate-600 hover:text-slate-900 transition whitespace-nowrap';
-          btnLarge.setAttribute('aria-pressed', 'false');
+          pillNorm.className = 'font-pill active-norm';
+          pillLarge.className = 'font-pill';
         }
       }
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+      }
       try {
-        localStorage.setItem(FONT_SIZE_KEY, mode);
+        localStorage.setItem(FONT_SIZE_KEY, currentFontSizeMode);
       } catch (e) {}
+    }
+
+    function toggleFontSizeMode() {
+      setFontSizeMode(currentFontSizeMode === 'large' ? 'normal' : 'large');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -1159,7 +1206,7 @@ img { max-width: 100%; height: auto; }
         const detailEl = document.getElementById('thanks-detail-text');
         const safeAuthorPrefix = author ? `${escapeHtml(author)}さん、` : '';
         if (contact) {
-          detailEl.innerHTML = `${safeAuthorPrefix}ご記入いただいたご連絡先へ、<strong>足立区議会議員・太田せいいち</strong>より詳しい状況を伺うためご連絡いたします。`;
+          detailEl.innerHTML = `${safeAuthorPrefix}ご記入いただいたご連絡先へ、<strong>足立区議会議員・太田せいいち</strong>より詳しい状況をうかがうためご連絡いたします。`;
         } else {
           detailEl.textContent = `${author ? author + 'さん、' : ''}いただいた声は確かに受け付けました。現地の確認や改善に向けて活用させていただきます。`;
         }
