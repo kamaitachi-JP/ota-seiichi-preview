@@ -1124,14 +1124,19 @@
       line-height: 1.45;
     }
 
+    .opt-btn:focus {
+      outline: none;
+    }
+
+    .opt-btn:focus-visible {
+      outline: 2px solid var(--ota-main);
+      outline-offset: 2px;
+    }
+
     .opt-btn.variant-ota {
       background-color: var(--ota-tint);
       border: 1.5px solid var(--ota-border);
       color: var(--ota-deep);
-    }
-
-    .opt-btn.variant-ota:hover {
-      background-color: var(--ota-tint-hover);
     }
 
     .opt-btn.variant-warm {
@@ -1140,18 +1145,22 @@
       color: #7C2D12;
     }
 
-    .opt-btn.variant-warm:hover {
-      background-color: var(--warm-tint-hover);
-    }
-
     .opt-btn.variant-neutral {
       background-color: var(--bg-subtle);
       border: 1.5px solid var(--border-light);
       color: var(--text-body);
     }
 
-    .opt-btn.variant-neutral:hover {
-      background-color: #F1F5F9;
+    @media (hover: hover) {
+      .opt-btn.variant-ota:hover {
+        background-color: var(--ota-tint-hover);
+      }
+      .opt-btn.variant-warm:hover {
+        background-color: var(--warm-tint-hover);
+      }
+      .opt-btn.variant-neutral:hover {
+        background-color: #F1F5F9;
+      }
     }
 
     .opt-icon {
@@ -2120,9 +2129,9 @@
         icon: "heart",
         showAvatar: true,
         badges: [{ label: "太田せいいち", cls: "badge-ota" }],
-        headline: "「8ヵ月間 ICUで懸命に生きた長女」から受け取った命のバトン",
+        headline: "「8ヵ月間 NICUで懸命に生きた長女」から受け取った命のバトン",
         points: [
-          "<strong>不妊治療の末に授かった長女</strong>：誕生後に染色体異常が見つかり、8ヵ月間、集中治療室（ICU）で懸命に生き抜きました。",
+          "<strong>不妊治療の末に授かった長女</strong>：誕生後に染色体異常が見つかり、8ヵ月間、新生児特定集中治療室（NICU）で懸命に生き抜きました。",
           "<strong>政治家を志した決意</strong>：「子どもたちが未来に希望を持てる社会を実現しよう」「困っている方のそばで寄り添い、身近な課題を解決しよう」と決意し、25年勤めた会社を退職して挑戦しました。",
           "<strong>政策の軸</strong>：この体験から、流産・死産を経験された方も対象とする[[sango|訪問型産後ケア]]や不妊治療支援、医療的ケア児・障がい児支援に強い思いで取り組んでいます。"
         ],
@@ -2248,7 +2257,7 @@
         badges: [{ label: "足立区", cls: "badge-adachi" }, { label: "東京都", cls: "badge-tokyo" }, { label: "国政", cls: "badge-national" }],
         headline: "足立区は「区・都・国」の連携で子育て・教育の負担を大幅に軽減",
         points: [
-          "<strong>【足立区】区立小中学校の給食費が完全無償化</strong>され、高3世代までの医療費も無償となっています。",
+          "<strong>【足立区】区立小中学校の給食費が完全無償化</strong>され、高3世代までの医療費も無償となっています。さらに2026年4月からは、小・中学校の新1年生に<strong>1人10万円の入学準備金</strong>（所得制限なし）の支給も実現しました。",
           "<strong>【東京都】[[018|018サポート]]（月5,000円支給）</strong>や高校授業料の実質無償化（所得制限撤廃）、第1子からの保育料無償化を推進しました。",
           "<strong>【国政】児童手当の高校生年代までの拡大</strong>・所得制限撤廃（第3子以降は月3万円）や、不妊治療の保険適用を実現し、現在も若者の奨学金拡充を訴えています。"
         ],
@@ -2852,6 +2861,9 @@
     }
 
     function renderNodeOptions(node, labelText) {
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
       optionsContainer.innerHTML = "";
       optionsContainer.scrollTop = 0;
       requestAnimationFrame(() => { optionsContainer.scrollTop = 0; });
@@ -3307,7 +3319,7 @@
     window.addEventListener("DOMContentLoaded", () => {
       populateThemeSheet();
       resetToRoot();
-      setTimeout(dismissIntro, 2350);
+      setTimeout(dismissIntro, 2850);
     });
   </script>
 </body>
