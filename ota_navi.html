@@ -1053,8 +1053,13 @@
     }
 
     .opt-grid-2col .opt-icon {
-      width: 27px;
-      height: 27px;
+      width: 22px;
+      height: 22px;
+    }
+
+    .opt-grid-2col .opt-icon svg {
+      width: 22px;
+      height: 22px;
     }
 
     .opt-grid-2col .opt-chevron {
@@ -1063,15 +1068,20 @@
 
     body.font-large .opt-grid-2col .opt-btn {
       padding: 11px 8px;
-      gap: 6px;
+      gap: 7px;
       font-size: 18px;
       letter-spacing: -0.02em;
       line-height: 1.3;
     }
 
     body.font-large .opt-grid-2col .opt-icon {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
+    }
+
+    body.font-large .opt-grid-2col .opt-icon svg {
+      width: 24px;
+      height: 24px;
     }
 
     /* Compact list style for single-screen screenshot (e.g. 実績一覧) */
@@ -1164,9 +1174,8 @@
     }
 
     .opt-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
+      width: 24px;
+      height: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1184,26 +1193,36 @@
     }
 
     .opt-icon svg {
-      width: 17px;
-      height: 17px;
+      width: 24px;
+      height: 24px;
+    }
+
+    body.font-large .opt-icon {
+      width: 26px;
+      height: 26px;
+    }
+
+    body.font-large .opt-icon svg {
+      width: 26px;
+      height: 26px;
     }
 
     .variant-ota .opt-icon {
-      background-color: #FFFFFF;
-      color: var(--ota-main);
-      box-shadow: 0 1px 3px rgba(8, 145, 178, 0.14);
+      background-color: transparent;
+      color: var(--ota-deep);
+      box-shadow: none;
     }
 
     .variant-warm .opt-icon {
-      background-color: #FFFFFF;
-      color: var(--warm-bright);
-      box-shadow: 0 1px 3px rgba(234, 88, 12, 0.14);
+      background-color: transparent;
+      color: #C2410C;
+      box-shadow: none;
     }
 
     .variant-neutral .opt-icon {
-      background-color: #FFFFFF;
-      color: var(--text-muted);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      background-color: transparent;
+      color: var(--text-body);
+      box-shadow: none;
     }
 
     .opt-label {
@@ -1942,7 +1961,7 @@
         <div class="sheet-feedback-wrap">
           <button type="button" id="openFeedbackFromSheet" class="opt-btn variant-neutral">
             <span class="opt-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>
             </span>
             <span class="opt-label">ご意見・掲載リクエストを送る</span>
             <svg class="opt-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
@@ -2044,22 +2063,22 @@
     const OTA_AVATAR_SRC = "data:image/jpeg;base64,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";
 
     const ICONS = {
-      user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>`,
-      sparkles: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>`,
-      heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.8-9.5-9.2C1.2 8.2 3.3 5 6.8 5c2 0 3.7 1.1 5.2 2.8C13.5 6.1 15.2 5 17.2 5c3.5 0 5.6 3.2 4.3 6.3-2 4.4-9.5 9.2-9.5 9.2z"/></svg>`,
-      baby: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9 11h.01M15 11h.01"/><path d="M9.5 14.8c.7.9 1.6 1.4 2.5 1.4s1.8-.5 2.5-1.4"/><path d="M12 4c1.2 0 2 .9 2 2"/></svg>`,
-      wallet: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M16 12h4"/><circle cx="16" cy="12" r="1"/></svg>`,
-      medical: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 9v6M9 12h6"/></svg>`,
-      shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V6l7-3z"/><path d="M9.5 12.2l1.8 1.8 3.6-3.8"/></svg>`,
-      help: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.8c0 1.6-2.3 2.1-2.3 3.5"/><circle cx="12" cy="17.2" r="0.6" fill="currentColor"/></svg>`,
-      briefcase: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2"/><path d="M3 12h18"/></svg>`,
-      building: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14"/><path d="M10 9h.01M14 9h.01M10 13h.01M14 13h.01"/><path d="M10 20v-3h4v3"/></svg>`,
-      compass: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>`,
-      star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 14.8 8.7 21 9.6 16.5 14 17.6 20.2 12 17.3 6.4 20.2 7.5 14 3 9.6 9.2 8.7 12 3"/></svg>`,
-      back: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`,
+      user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>`,
+      sparkles: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>`,
+      heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.8-9.5-9.2C1.2 8.2 3.3 5 6.8 5c2 0 3.7 1.1 5.2 2.8C13.5 6.1 15.2 5 17.2 5c3.5 0 5.6 3.2 4.3 6.3-2 4.4-9.5 9.2-9.5 9.2z"/></svg>`,
+      baby: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.2 11h.01M14.8 11h.01"/><path d="M9.5 15c.7.9 1.6 1.4 2.5 1.4s1.8-.5 2.5-1.4"/><path d="M12 4c1.2 0 2 .9 2 2"/></svg>`,
+      wallet: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M16 12h4"/><circle cx="15.8" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>`,
+      medical: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 9v6M9 12h6"/></svg>`,
+      shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V6l7-3z"/><path d="M9.5 12.2l1.8 1.8 3.6-3.8"/></svg>`,
+      help: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.7 2.7 0 0 1 5.2.9c0 1.6-2.5 2.1-2.5 3.6"/><circle cx="12" cy="17.4" r="1.3" fill="currentColor" stroke="none"/></svg>`,
+      briefcase: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2"/><path d="M3 12h18"/></svg>`,
+      building: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14"/><path d="M10 9h.01M14 9h.01M10 13h.01M14 13h.01"/><path d="M10 20v-3h4v3"/></svg>`,
+      compass: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>`,
+      star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 14.8 8.7 21 9.6 16.5 14 17.6 20.2 12 17.3 6.4 20.2 7.5 14 3 9.6 9.2 8.7 12 3"/></svg>`,
+      back: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`,
       play: `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
-      ext: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>`,
-      chevron: `<svg class="opt-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>`
+      ext: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>`,
+      chevron: `<svg class="opt-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>`
     };
 
     // 2026年11月最新情勢を反映したデータ
@@ -2271,7 +2290,7 @@
           { label: "奨学金・大学無償化と返還支援", next: "scholarship", icon: "sparkles", variant: "warm" },
           { label: "実績：子育て・教育", next: "ota_childcare", icon: "sparkles", variant: "ota" },
           { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
-          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
+          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "help", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2310,7 +2329,7 @@
         options: [
           { label: "実績：鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
           { label: "子育て・教育", next: "audience_childcare", icon: "baby", variant: "warm" },
-          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
+          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "help", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2429,18 +2448,18 @@
           "知りたい項目をタップしてください。"
         ],
         options: [
-          { label: "公明党はなぜ「消費税減税法案」に反対したの？", next: "qa_consumption_tax", icon: "wallet", variant: "warm" },
-          { label: "衆議院の「定数削減」に反対するのは、自分たちの議席を守りたいだけ？", next: "qa_proportional_seats", icon: "shield", variant: "warm" },
-          { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
+          { label: "公明党はなぜ「消費税減税法案」に反対したの？", next: "qa_consumption_tax", icon: "help", variant: "warm" },
+          { label: "衆議院の「定数削減」に反対するのは、自分たちの議席を守りたいだけ？", next: "qa_proportional_seats", icon: "help", variant: "warm" },
+          { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "help", variant: "warm" },
           { label: "「選挙協力の解消」や再編への批判は？", next: "qa_cooperation", icon: "help", variant: "warm" },
-          { label: "立党の精神「大衆とともに」とは？", next: "qa_philosophy", icon: "sparkles", variant: "warm" },
+          { label: "立党の精神「大衆とともに」とは？", next: "qa_philosophy", icon: "help", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
 
       qa_subsidy: {
         theme: "warm",
-        icon: "wallet",
+        icon: "help",
         badges: [{ label: "よくあるご質問", cls: "badge-qa" }, { label: "国政", cls: "badge-national" }],
         headline: "「交付金目当て」ではなく、総選挙の未払い費用を法律どおり精算するための措置",
         points: [
@@ -2452,7 +2471,7 @@
         options: [
           { label: "「選挙協力の解消」や再編への批判は？", next: "qa_cooperation", icon: "help", variant: "warm" },
           { label: "公明党は創価学会と政教一致ではないのか？", next: "qa_seikyo", icon: "help", variant: "warm" },
-          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
+          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "help", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2469,15 +2488,15 @@
         ],
         links: [{ type: "video", label: "党大会後 新執行部会見動画", url: "https://www.youtube.com/watch?v=jB7K0AzTOM4" }, { type: "web", label: "公明党公式 再結集ニュース", url: "https://www.komei.or.jp/komeinews/p513614/" }],
         options: [
-          { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
-          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
+          { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "help", variant: "warm" },
+          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "help", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
 
       qa_philosophy: {
         theme: "warm",
-        icon: "sparkles",
+        icon: "help",
         badges: [{ label: "よくあるご質問", cls: "badge-qa" }],
         headline: "1964年結党の理念「大衆とともに」と、区・都・国をつなぐネットワーク",
         points: [
@@ -2488,7 +2507,7 @@
         links: [{ type: "web", label: "公明党公式 再結集・理念", url: "https://www.komei.or.jp/komeinews/p513653/" }],
         options: [
           { label: "公明党は創価学会と政教一致ではないのか？", next: "qa_seikyo", icon: "help", variant: "warm" },
-          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
+          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "help", variant: "warm" },
           { label: "プロフィール", next: "ota_profile_menu", icon: "user", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2506,16 +2525,16 @@
         ],
         links: [{ type: "video", label: "いさ進一「政教分離に反してるの？」（1分ショート）", url: "https://www.youtube.com/shorts/iococwjXli4" }],
         options: [
-          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
-          { label: "立党の精神「大衆とともに」とは？", next: "qa_philosophy", icon: "sparkles", variant: "warm" },
-          { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
+          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "help", variant: "warm" },
+          { label: "立党の精神「大衆とともに」とは？", next: "qa_philosophy", icon: "help", variant: "warm" },
+          { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "help", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
 
       qa_manifesto: {
         theme: "warm",
-        icon: "sparkles",
+        icon: "help",
         badges: [{ label: "よくあるご質問", cls: "badge-qa" }],
         headline: "早稲田大学デモクラシー創造研究所の分析でも、公約の具体性・市民起点度で主要政党トップ評価",
         points: [
@@ -2525,16 +2544,16 @@
         ],
         links: [{ type: "web", label: "早大「参院選2025 できばえ調査」", url: "https://waseda-idi.jp/archives/3078" }],
         options: [
-          { label: "公明党が「政治とカネ」を徹底する理由は？", next: "qa_clean_politics", icon: "shield", variant: "warm" },
+          { label: "公明党が「政治とカネ」を徹底する理由は？", next: "qa_clean_politics", icon: "help", variant: "warm" },
           { label: "公明党は創価学会と政教一致ではないのか？", next: "qa_seikyo", icon: "help", variant: "warm" },
-          { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
+          { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "help", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
 
       qa_clean_politics: {
         theme: "warm",
-        icon: "shield",
+        icon: "help",
         badges: [{ label: "よくあるご質問", cls: "badge-qa" }, { label: "国政", cls: "badge-national" }],
         headline: "結党以来の原点「清潔な政治」を貫き、政治不信の根を断つことが生活者を守る土台だから",
         points: [
@@ -2544,16 +2563,16 @@
         ],
         links: [{ type: "web", label: "公明党公式「参院に献金規制法案を提出」", url: "https://www.komei.or.jp/komeinews/p516427/" }],
         options: [
-          { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
-          { label: "立党の精神「大衆とともに」とは？", next: "qa_philosophy", icon: "sparkles", variant: "warm" },
-          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
+          { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "help", variant: "warm" },
+          { label: "立党の精神「大衆とともに」とは？", next: "qa_philosophy", icon: "help", variant: "warm" },
+          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "help", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
 
       qa_consumption_tax: {
         theme: "warm",
-        icon: "wallet",
+        icon: "help",
         badges: [{ label: "よくあるご質問", cls: "badge-qa" }, { label: "国政", cls: "badge-national" }],
         headline: "減税そのものに反対なのではなく、「2年後の大増税」や「中身が空っぽの支援金」など、暮らしを混乱させる穴だらけの法案だったからです",
         points: [
@@ -2563,16 +2582,16 @@
         ],
         links: [{ type: "web", label: "公明党公式「消費税減税関連法、なぜ反対したか」", url: "https://www.komei.or.jp/komeinews/p517145/" }],
         options: [
-          { label: "衆議院の「定数削減」に反対するのは、自分たちの議席を守りたいだけ？", next: "qa_proportional_seats", icon: "shield", variant: "warm" },
+          { label: "衆議院の「定数削減」に反対するのは、自分たちの議席を守りたいだけ？", next: "qa_proportional_seats", icon: "help", variant: "warm" },
           { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
-          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
+          { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "help", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
 
       qa_proportional_seats: {
         theme: "warm",
-        icon: "shield",
+        icon: "help",
         badges: [{ label: "よくあるご質問", cls: "badge-qa" }, { label: "国政", cls: "badge-national" }],
         headline: "議席保身ではなく、根拠となる裏付け資料すら存在せず、専門家の批判や議論も無視して「数の力」で民意を切り捨てた、あまりに乱暴な法案だからです",
         points: [
@@ -2582,8 +2601,8 @@
         ],
         links: [{ type: "web", label: "公明党公式「衆院比例31削減法案 反対討論」", url: "https://www.komei.or.jp/komeinews/p516489/" }],
         options: [
-          { label: "公明党が「政治とカネ」を徹底する理由は？", next: "qa_clean_politics", icon: "shield", variant: "warm" },
-          { label: "公明党はなぜ「消費税減税法案」に反対したの？", next: "qa_consumption_tax", icon: "wallet", variant: "warm" },
+          { label: "公明党が「政治とカネ」を徹底する理由は？", next: "qa_clean_politics", icon: "help", variant: "warm" },
+          { label: "公明党はなぜ「消費税減税法案」に反対したの？", next: "qa_consumption_tax", icon: "help", variant: "warm" },
           { label: "「選挙協力の解消」や再編への批判は？", next: "qa_cooperation", icon: "help", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2610,14 +2629,14 @@
     ];
 
     const SHEET_QA_ITEMS = [
-      { label: "公明党はなぜ「消費税減税法案」に反対したの？", next: "qa_consumption_tax", icon: "wallet", variant: "warm" },
-      { label: "衆議院の「定数削減」に反対するのは、自分たちの議席を守りたいだけ？", next: "qa_proportional_seats", icon: "shield", variant: "warm" },
-      { label: "公明党が「政治とカネ」を徹底する理由は？", next: "qa_clean_politics", icon: "shield", variant: "warm" },
-      { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "wallet", variant: "warm" },
+      { label: "公明党はなぜ「消費税減税法案」に反対したの？", next: "qa_consumption_tax", icon: "help", variant: "warm" },
+      { label: "衆議院の「定数削減」に反対するのは、自分たちの議席を守りたいだけ？", next: "qa_proportional_seats", icon: "help", variant: "warm" },
+      { label: "公明党が「政治とカネ」を徹底する理由は？", next: "qa_clean_politics", icon: "help", variant: "warm" },
+      { label: "中道解党後の「政党交付金」は？", next: "qa_subsidy", icon: "help", variant: "warm" },
       { label: "「選挙協力の解消」や再編への批判は？", next: "qa_cooperation", icon: "help", variant: "warm" },
-      { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
+      { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "help", variant: "warm" },
       { label: "公明党は創価学会と政教一致ではないのか？", next: "qa_seikyo", icon: "help", variant: "warm" },
-      { label: "立党の精神「大衆とともに」とは？", next: "qa_philosophy", icon: "sparkles", variant: "warm" }
+      { label: "立党の精神「大衆とともに」とは？", next: "qa_philosophy", icon: "help", variant: "warm" }
     ];
 
     // DOM refs
