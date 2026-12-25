@@ -1908,7 +1908,7 @@
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
         <div class="sheet-header">
-          <h2 id="sheetTitle" class="sheet-title">テーマを切り替える</h2>
+          <h2 id="sheetTitle" class="sheet-title">すべてのテーマ</h2>
           <button type="button" id="closeSheetBtn" class="sheet-close" aria-label="閉じる">×</button>
         </div>
 
@@ -2077,14 +2077,15 @@
             layout: "2col",
             items: [
               { label: "プロフィール", next: "ota_profile_menu", icon: "user", variant: "ota" },
-              { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
-              { label: "鳥害対策・DX・環境", next: "ota_business", icon: "sparkles", variant: "ota" },
-              { label: "実績一覧（まとめ）", next: "ota_achievements_list", icon: "sparkles", variant: "ota" },
+              { label: "実績：訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
+              { label: "実績：鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+              { label: "実績：子育て・教育", next: "ota_childcare", icon: "sparkles", variant: "ota" },
+              { label: "実績：地域密着（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
               { label: "これからの政策", next: "ota_future", icon: "compass", variant: "ota" }
             ]
           },
           {
-            title: "公明党のいま・実績・Q&A",
+            title: "公明党の実績・Q&A",
             style: "warm",
             layout: "2col",
             items: [
@@ -2121,8 +2122,8 @@
         links: [{ type: "web", label: "太田せいいち公式ページ", url: "https://www.komei.or.jp/km/adachi-oota-seiichi/profile/" }],
         options: [
           { label: "政治家を志した原点（長女の存在）", next: "ota_origin", icon: "user", variant: "ota" },
-          { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
-          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "実績：訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
+          { label: "実績：鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
           { label: "これからの政策", next: "ota_future", icon: "compass", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2141,9 +2142,9 @@
         ],
         links: [{ type: "web", label: "太田せいいち公式ページ", url: "https://www.komei.or.jp/km/adachi-oota-seiichi/profile/" }],
         options: [
-          { label: "子育て・教育の実績", next: "ota_childcare", icon: "sparkles", variant: "ota" },
-          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
-          { label: "地域密着の実績（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
+          { label: "実績：子育て・教育", next: "ota_childcare", icon: "sparkles", variant: "ota" },
+          { label: "実績：鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "実績：地域密着（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
           { label: "子育て・教育", next: "audience_childcare", icon: "baby", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2162,8 +2163,8 @@
         links: [{ type: "web", label: "漫画で読む！訪問型産後ケア（PDF）", url: "manga_sango_care.pdf" }],
         options: [
           { label: "政治家を志した原点（長女の存在）", next: "ota_origin", icon: "user", variant: "ota" },
-          { label: "子育て・教育の実績", next: "ota_childcare", icon: "sparkles", variant: "ota" },
-          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "実績：子育て・教育", next: "ota_childcare", icon: "sparkles", variant: "ota" },
+          { label: "実績：鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
           { label: "これからの政策", next: "ota_future", icon: "compass", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2181,8 +2182,8 @@
         ],
         links: [{ type: "web", label: "太田せいいち「主な実績」", url: "https://www.komei.or.jp/km/adachi-oota-seiichi/%E4%B8%BB%E3%81%AA%E5%AE%9F%E7%B8%BE/" }],
         options: [
-          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
-          { label: "地域密着の実績（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
+          { label: "実績：鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "実績：地域密着（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
           { label: "子育て・教育", next: "audience_childcare", icon: "baby", variant: "warm" },
           { label: "奨学金・大学無償化と返還支援", next: "scholarship", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
@@ -2201,10 +2202,10 @@
         ],
         links: [{ type: "web", label: "漫画で読む！カラス被害ゼロへの挑戦（PDF）", url: "manga_karasu_taisaku.pdf" }],
         options: [
-          { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
-          { label: "地域密着の実績（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
+          { label: "実績：訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
+          { label: "実績：地域密着（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
           { label: "これからの政策", next: "ota_future", icon: "compass", variant: "ota" },
-          { label: "子育て・教育の実績", next: "ota_childcare", icon: "sparkles", variant: "ota" },
+          { label: "実績：子育て・教育", next: "ota_childcare", icon: "sparkles", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2221,9 +2222,9 @@
         ],
         links: [{ type: "web", label: "太田せいいち公式ページ", url: "https://www.komei.or.jp/km/adachi-oota-seiichi/profile/" }],
         options: [
-          { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
-          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
-          { label: "地域密着の実績（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
+          { label: "実績：訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
+          { label: "実績：鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "実績：地域密着（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
           { label: "奨学金・大学無償化と返還支援", next: "scholarship", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2246,9 +2247,9 @@
         ],
         links: [{ type: "web", label: "太田せいいち「主な実績」", url: "https://www.komei.or.jp/km/adachi-oota-seiichi/%E4%B8%BB%E3%81%AA%E5%AE%9F%E7%B8%BE/" }],
         options: [
-          { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
-          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
-          { label: "地域密着の実績（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
+          { label: "実績：訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
+          { label: "実績：鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "実績：地域密着（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
           { label: "これからの政策", next: "ota_future", icon: "compass", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2268,7 +2269,7 @@
         links: [{ type: "web", label: "公明党公式 実績一覧", url: "https://www.komei.or.jp/komeinews/p373594/" }],
         options: [
           { label: "奨学金・大学無償化と返還支援", next: "scholarship", icon: "sparkles", variant: "warm" },
-          { label: "子育て・教育の実績", next: "ota_childcare", icon: "sparkles", variant: "ota" },
+          { label: "実績：子育て・教育", next: "ota_childcare", icon: "sparkles", variant: "ota" },
           { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
@@ -2289,7 +2290,7 @@
         links: [{ type: "video", label: "公式ショート動画（奨学金返還）", url: "https://www.youtube.com/shorts/H9wmTta3WyM" }, { type: "web", label: "公明党公式 解説記事", url: "https://www.komei.or.jp/komeinews/p349371/" }],
         options: [
           { label: "子育て・教育", next: "audience_childcare", icon: "baby", variant: "warm" },
-          { label: "子育て・教育の実績", next: "ota_childcare", icon: "sparkles", variant: "ota" },
+          { label: "実績：子育て・教育", next: "ota_childcare", icon: "sparkles", variant: "ota" },
           { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2307,7 +2308,7 @@
         ],
         links: [{ type: "web", label: "公明党公式 暮らしの実績", url: "https://www.komei.or.jp/komeinews/p373594/" }],
         options: [
-          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "実績：鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
           { label: "子育て・教育", next: "audience_childcare", icon: "baby", variant: "warm" },
           { label: "どうせ公約なんて守らないでしょ？", next: "qa_manifesto", icon: "sparkles", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
@@ -2329,7 +2330,7 @@
           { label: "がん対策・高額療養費・補聴器支援", next: "senior_medical", icon: "medical", variant: "warm" },
           { label: "踏切解消・地域交通・気象防災", next: "community_safety", icon: "shield", variant: "warm" },
           { label: "暮らし・物価高", next: "audience_working", icon: "wallet", variant: "warm" },
-          { label: "地域密着の実績（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
+          { label: "実績：地域密着（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
       },
@@ -2366,9 +2367,9 @@
         ],
         links: [{ type: "web", label: "太田せいいち「主な実績」", url: "https://www.komei.or.jp/km/adachi-oota-seiichi/%E4%B8%BB%E3%81%AA%E5%AE%9F%E7%B8%BE/" }],
         options: [
-          { label: "地域密着の実績（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
+          { label: "実績：地域密着（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
           { label: "踏切解消・地域交通・気象防災", next: "community_safety", icon: "shield", variant: "warm" },
-          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "実績：鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
           { label: "医療・シニア", next: "audience_senior", icon: "medical", variant: "warm" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2390,8 +2391,8 @@
         links: [{ type: "web", label: "太田せいいち「主な実績」", url: "https://www.komei.or.jp/km/adachi-oota-seiichi/%E4%B8%BB%E3%81%AA%E5%AE%9F%E7%B8%BE/" }],
         options: [
           { label: "踏切解消・地域交通・気象防災", next: "community_safety", icon: "shield", variant: "warm" },
-          { label: "鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
-          { label: "子育て・教育の実績", next: "ota_childcare", icon: "sparkles", variant: "ota" },
+          { label: "実績：鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+          { label: "実績：子育て・教育", next: "ota_childcare", icon: "sparkles", variant: "ota" },
           { label: "プロフィール", next: "ota_profile_menu", icon: "user", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
         ]
@@ -2410,7 +2411,7 @@
         links: [{ type: "web", label: "足立区議会 質問記録", url: "https://www.gikai-adachi.jp/g07_Shitsumon_s.asp?sflg=3&kaigi=126&SrchID=299" }],
         options: [
           { label: "防災・まちづくり", next: "audience_community", icon: "shield", variant: "warm" },
-          { label: "地域密着の実績（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
+          { label: "実績：地域密着（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
           { label: "医療・シニア", next: "audience_senior", icon: "medical", variant: "warm" },
           { label: "プロフィール", next: "ota_profile_menu", icon: "user", variant: "ota" },
           { label: "最初のメニューに戻る", next: "root", icon: "back", variant: "neutral" }
@@ -2592,12 +2593,12 @@
     const SHEET_OTA_ITEMS = [
       { label: "プロフィール", next: "ota_profile_menu", icon: "user", variant: "ota" },
       { label: "政治家を志した原点（長女の存在）", next: "ota_origin", icon: "user", variant: "ota" },
-      { label: "訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
-      { label: "鳥害対策・DX・環境", next: "ota_business", icon: "sparkles", variant: "ota" },
-      { label: "実績一覧（まとめ）", next: "ota_achievements_list", icon: "sparkles", variant: "ota" },
-      { label: "これからの政策", next: "ota_future", icon: "compass", variant: "ota" },
-      { label: "子育て・教育の実績", next: "ota_childcare", icon: "sparkles", variant: "ota" },
-      { label: "地域密着の実績（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" }
+      { label: "実績：訪問型産後ケア", next: "ota_sango_care", icon: "heart", variant: "ota" },
+      { label: "実績：鳥害対策・DX・環境", next: "ota_business", icon: "briefcase", variant: "ota" },
+      { label: "実績：子育て・教育", next: "ota_childcare", icon: "sparkles", variant: "ota" },
+      { label: "実績：地域密着（歩道・公園など）", next: "community_facilities", icon: "building", variant: "ota" },
+      { label: "実績：まとめ", next: "ota_achievements_list", icon: "sparkles", variant: "ota" },
+      { label: "これからの政策", next: "ota_future", icon: "compass", variant: "ota" }
     ];
 
     const SHEET_KOMEI_ITEMS = [
@@ -3058,18 +3059,18 @@
     const NODE_TITLES = {
       ota_profile_menu: "プロフィール",
       ota_origin: "政治家を志した原点（長女の存在）",
-      ota_sango_care: "訪問型産後ケア",
-      ota_childcare: "子育て・教育の実績",
-      ota_business: "鳥害対策・DX・環境",
+      ota_sango_care: "実績：訪問型産後ケア",
+      ota_childcare: "実績：子育て・教育",
+      ota_business: "実績：鳥害対策・DX・環境",
       ota_future: "これからの政策",
-      ota_achievements_list: "実績一覧（まとめ）",
+      ota_achievements_list: "実績：まとめ",
       audience_childcare: "子育て・教育",
       scholarship: "奨学金・大学無償化と返還支援",
       audience_working: "暮らし・物価高",
       audience_senior: "医療・シニア",
       senior_medical: "がん対策・高額療養費・補聴器支援",
       audience_community: "防災・まちづくり",
-      community_facilities: "地域密着の実績（歩道・公園など）",
+      community_facilities: "実績：地域密着（歩道・公園など）",
       community_safety: "踏切解消・地域交通・気象防災",
       qa_subsidy: "中道解党後の「政党交付金」は？",
       qa_cooperation: "「選挙協力の解消」や再編への批判は？",
